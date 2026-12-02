@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drop Burger</title>
+<meta name="description" content="Drop Burger : smash burgers à la viande fraîche hachée avant chaque service et frites maison. Deux adresses, Boulogne-Billancourt et Puteaux. Sur place, à emporter, en livraison.">
+<meta property="og:title" content="Drop Burger · Smash burgers &amp; fries">
+<meta property="og:description" content="Smash burgers et frites maison à Boulogne-Billancourt et Puteaux.">
+<meta property="og:type" content="restaurant">
+<meta property="og:image" content="img/hero.jpg">
+<meta name="theme-color" content="#EA4033">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23EA4033'/%3E%3Cpath d='M0 0h8v8H0zM16 0h8v8h-8zM8 24h8v8H8zM24 24h8v8h-8z' fill='%23fff' opacity='.9'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:wght@400;700&family=Kaushan+Script&display=swap" rel="stylesheet">
+<style>
+/* Drop Burger. Un seul monde visuel, celui de l'enseigne : blanc, rouge Drop, encre.
+   Idée de mise en page : la page se lit comme la carte imprimée du restaurant,
+   encadrée par le damier rouge du caisson lumineux. Le rouge porte l'action, le reste se tait. */
+:root{
+  color-scheme: light;
+  --paper:#ffffff;
+  --steel:#f1f1ee;        /* tôle blanche et inox du comptoir */
+  --ink:#151210;
+  --ink-soft:#5a5551;
+  --red:#ea4033;          /* rouge du logo, relevé sur la carte */
+  --red-deep:#c62a1e;     /* même rouge, assombri pour le petit texte */
+  --line:rgba(21,18,16,.14);
+  --open:#168a4a;
+  --display:"Anton","Arial Narrow","Helvetica Neue",Impact,sans-serif;
+  --body:"Courier Prime","Courier New",Courier,monospace;
+  --script:"Kaushan Script","Brush Script MT",cursive;
+  --wrap:1240px;
+  --gut:clamp(16px,4vw,40px);
+  --r:10px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0}
+ul{padding:0;list-style:none}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.92;letter-spacing:.005em;text-wrap:balance}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+.wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* damier du caisson lumineux */
+.checker{display:block;height:24px;background:conic-gradient(var(--red) 25%,transparent 0 50%,var(--red) 0 75%,transparent 0) 0 0/24px 24px repeat-x}
+.checker.sm{height:16px;background-size:16px 16px}
+
+.logo{display:block;fill:currentColor}
+
+/* boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:52px;padding:.2em 1.5em;border-radius:8px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font-family:var(--display);font-size:1.15rem;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:transform .15s ease,background .15s ease,color .15s ease,box-shadow .15s ease}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn:active{transform:scale(1.04,.92)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 4px 0 var(--red-deep)}
+.btn.red:hover{background:var(--red-deep);border-color:var(--red-deep)}
+.btn.red:active{box-shadow:0 1px 0 var(--red-deep);transform:translateY(3px) scale(1.03,.94)}
+.btn.sm{min-height:42px;font-size:1rem;padding-inline:1.1em}
+.btn .arr{font-family:var(--body);font-weight:700;transform:translateY(-1px)}
+
+/* en-tête */
+.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:24px;height:68px}
+.top .logo{width:104px;height:auto;color:var(--red)}
+.top nav{margin-left:auto;display:flex;gap:28px}
+.top nav a{font-weight:600;font-size:.95rem;text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.top nav a:hover{border-color:var(--red)}
+@media (max-width:760px){.top nav{display:none}.top .btn{margin-left:auto}.top .wrap{height:60px}.top .logo{width:78px}}
+
+/* accueil */
+.hero{padding-block:clamp(28px,5vw,64px) clamp(40px,6vw,80px)}
+.hero-grid{display:grid;gap:clamp(28px,4vw,56px);align-items:center}
+.eyebrow{font-weight:700;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;color:var(--red-deep);display:flex;gap:.7em;flex-wrap:wrap}
+.hero h1{font-size:21.5vw;line-height:.86;margin-block:.14em .22em}
+.hero h1 span{display:block}
+.hero h1 .r{color:var(--red)}
+.lede{font-size:clamp(1.08rem,1.5vw,1.25rem);max-width:33em;color:var(--ink)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.status-list{margin-top:30px;border-top:1px solid var(--line);max-width:34em}
+.status-list a{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:center;padding:13px 2px;border-bottom:1px solid var(--line);text-decoration:none}
+.status-list b{font-family:var(--display);font-weight:400;font-size:1.2rem;letter-spacing:.03em;text-transform:uppercase}
+.status-list .st{color:var(--ink-soft);font-size:.95rem;text-align:right}
+.status-list a:hover b{color:var(--red-deep)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--line);flex:none}
+.is-open .dot{background:var(--open);box-shadow:0 0 0 4px rgba(22,138,74,.16)}
+.is-closed .dot{background:var(--red)}
+.is-open .st{color:var(--open);font-weight:600}
+
+/* caisson lumineux : le cadre photo reprend l'enseigne */
+.lightbox{position:relative;display:block;width:100%;max-width:520px;margin-inline:auto;padding:0;border:0;background:var(--paper);border-radius:14px;box-shadow:0 0 0 1px var(--line),0 30px 60px -28px rgba(21,18,16,.45);cursor:pointer;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+.lightbox .frame{display:block;padding:14px 14px 0}
+.lightbox .frame.b{padding:0 14px 14px}
+.lightbox .photo{display:block;margin:10px 14px;aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:var(--steel)}
+.lightbox img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;transform-origin:50% 100%}
+.lightbox.smash img{animation:smash .5s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes smash{0%{transform:none}28%{transform:scale(1.07,.86)}62%{transform:scale(.985,1.03)}100%{transform:none}}
+.sticker{position:absolute;top:-22px;right:-10px;width:118px;height:118px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-content:center;text-align:center;transform:rotate(9deg);box-shadow:0 6px 0 var(--red-deep);transition:transform .2s ease}
+.sticker b{font-family:var(--display);font-weight:400;font-size:1.55rem;line-height:1;text-transform:uppercase;letter-spacing:.03em;display:block}
+.sticker i{font-style:normal;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;display:block;margin-top:3px}
+.lightbox:hover .sticker{transform:rotate(-4deg) scale(1.05)}
+.lightbox.smash .sticker{animation:pop .45s ease}
+@keyframes pop{30%{transform:rotate(-8deg) scale(1.18)}100%{transform:rotate(9deg)}}
+
+@media (min-width:900px){
+  .hero-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+  .hero h1{font-size:clamp(6rem,12vw,11.4rem)}
+}
+@media (max-width:899px){.sticker{right:6px;width:100px;height:100px}.sticker b{font-size:1.3rem}}
+
+/* l'arrivée du titre : chaque ligne tombe et s'écrase */
+@media (prefers-reduced-motion:no-preference){
+  .hero h1 span{animation:drop .7s cubic-bezier(.3,1.4,.5,1) backwards;transform-origin:50% 100%}
+  .hero h1 span:nth-child(2){animation-delay:.12s}
+  .hero h1 span:nth-child(3){animation-delay:.24s}
+  @keyframes drop{0%{transform:translateY(-70px) scaleY(1.08);opacity:0}55%{transform:translateY(0) scale(1.03,.86);opacity:1}100%{transform:none}}
+}
+
+/* bandeau */
+.band{background:var(--red);color:#fff;overflow:hidden;border-block:0}
+.band .track{display:flex;gap:0;width:max-content;animation:slide 38s linear infinite}
+.band ul{display:flex;flex:none}
+.band li{font-family:var(--display);font-size:clamp(1.3rem,2.4vw,1.9rem);text-transform:uppercase;letter-spacing:.05em;padding:.5em 0;white-space:nowrap}
+.band li::after{content:"";display:inline-block;width:.5em;height:.5em;margin:0 .9em .12em;background:#fff;vertical-align:middle}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.band .track{animation:none}}
+
+/* sections */
+section{padding-block:clamp(56px,8vw,112px)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px;margin-bottom:clamp(28px,4vw,52px)}
+.sec-head h2{font-size:clamp(3.2rem,9vw,7.2rem)}
+.sec-head p{max-width:30em;color:var(--ink-soft)}
+
+/* la carte */
+.carte-grid{display:grid;gap:clamp(32px,5vw,72px)}
+@media (min-width:980px){.carte-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start}}
+.cols{display:grid;grid-template-columns:1fr 5.4rem 5.4rem;gap:0 12px;align-items:end;padding-bottom:10px;border-bottom:3px solid var(--ink)}
+.cols h3{font-size:clamp(2rem,4vw,2.9rem)}
+.cols span{font-weight:700;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;text-align:right;color:var(--ink-soft);padding-bottom:4px}
+.menu li{display:grid;grid-template-columns:1fr 5.4rem 5.4rem;gap:2px 12px;align-items:baseline;padding:18px 0 17px;border-bottom:1px solid var(--line)}
+.menu h4{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(1.45rem,2.4vw,1.8rem);line-height:1;text-transform:uppercase;letter-spacing:.02em;display:flex;flex-wrap:wrap;align-items:center;gap:.5em}
+.menu p{grid-column:1;color:var(--ink-soft);font-size:.98rem;max-width:34em}
+.price{font-family:var(--script);font-size:1.55rem;line-height:1;color:var(--red-deep);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.price small{font-size:.62em;margin-left:.1em}
+.menu .price{grid-row:1}
+.menu .price.solo{grid-column:2}
+.menu .price.full{grid-column:3}
+.tag{font-family:var(--body);font-weight:700;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;padding:.28em .6em .24em;border-radius:99px;border:1.5px solid currentColor;line-height:1.2}
+.tag.hot{color:var(--red-deep)}
+.tag.veg{color:var(--open)}
+.menu-note{margin-top:18px;font-size:.9rem;color:var(--ink-soft)}
+.menu-note b{color:var(--ink)}
+@media (max-width:520px){.cols,.menu li{grid-template-columns:1fr 4.3rem 4.3rem;gap:2px 8px}.price{font-size:1.32rem}.menu p{grid-column:1/-1}}
+
+.aside{display:grid;gap:28px}
+.shot{position:relative;border-radius:var(--r);overflow:hidden;background:var(--steel)}
+.shot img{width:100%;height:100%;object-fit:cover}
+.shot figcaption{position:absolute;left:12px;bottom:12px;background:var(--paper);color:var(--ink);font-family:var(--display);text-transform:uppercase;letter-spacing:.04em;font-size:1rem;padding:.3em .7em .22em;border-radius:6px;box-shadow:0 0 0 1.5px var(--ink)}
+.shot.a{aspect-ratio:5/6}
+.shot.a img{object-position:50% 30%}
+.sides{border:2px solid var(--ink);border-radius:var(--r);overflow:hidden}
+.sides>div{padding:18px 20px 16px}
+.sides>div+div{border-top:1px solid var(--line)}
+.sides .row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.sides h3{font-size:1.9rem}
+.sides p{color:var(--ink-soft);font-size:.98rem;margin-top:4px}
+.sides .price{font-size:1.7rem}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:clamp(32px,5vw,64px)}
+.duo .shot{aspect-ratio:4/5}
+.duo .shot.j img{object-position:50% 45%}
+.duo .shot.f img{object-position:50% 10%}
+@media (min-width:980px){.duo{grid-template-columns:5fr 7fr;grid-auto-rows:clamp(320px,31vw,440px)}.duo .shot{aspect-ratio:auto;height:100%}.duo .shot.f img{object-position:50% 58%}}
+
+/* l'esprit : mur de tôle blanche */
+.esprit{background:linear-gradient(90deg,rgba(21,18,16,.055),rgba(255,255,255,0) 45%,rgba(21,18,16,.04)) 0 0/26px 100%,var(--steel)}
+.esprit-grid{display:grid;gap:clamp(28px,5vw,72px);align-items:center}
+@media (min-width:900px){.esprit-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.esprit .shot{aspect-ratio:4/5;box-shadow:0 30px 60px -30px rgba(21,18,16,.5)}
+.esprit .shot img{object-position:50% 35%}
+.esprit h2{font-size:clamp(3rem,7.6vw,6.2rem)}
+.esprit h2 em{font-style:normal;color:var(--red)}
+.esprit .intro{margin-top:20px;font-size:clamp(1.08rem,1.5vw,1.22rem);max-width:32em}
+.points{margin-top:34px;display:grid;gap:0;border-top:3px solid var(--ink)}
+@media (min-width:620px){.points{grid-template-columns:1fr 1fr;column-gap:36px}}
+.points li{padding:18px 0;border-bottom:1px solid var(--line)}
+.points h3{font-size:1.5rem;letter-spacing:.02em}
+.points p{color:var(--ink-soft);margin-top:5px;font-size:.99rem}
+
+/* avis */
+.avis{background:var(--red);color:#fff;padding-block:clamp(44px,6vw,80px)}
+.avis h2{font-size:clamp(2rem,4.4vw,3.4rem);margin-bottom:clamp(24px,4vw,44px)}
+.avis-grid{display:grid;gap:28px}
+@media (min-width:760px){.avis-grid{grid-template-columns:1fr 1fr;gap:48px}}
+.note{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:center;padding-top:22px;border-top:3px solid #fff;text-decoration:none}
+.note .big{grid-row:span 3;font-family:var(--display);font-size:clamp(5.4rem,11vw,9rem);line-height:.82;font-variant-numeric:tabular-nums}
+.note .big small{font-size:.32em;opacity:.85;margin-left:.08em}
+.stars{position:relative;display:inline-block;font-size:1.5rem;letter-spacing:.14em;line-height:1;color:rgba(255,255,255,.35);width:max-content}
+.stars::after{content:"★★★★★";position:absolute;inset:0;width:var(--w);overflow:hidden;color:#fff;white-space:nowrap}
+.note b{font-family:var(--display);font-weight:400;font-size:1.5rem;text-transform:uppercase;letter-spacing:.03em;line-height:1}
+.note span.c{font-size:.98rem;opacity:.95}
+.note span.c u{text-underline-offset:3px}
+.avis .src{margin-top:26px;font-size:.86rem;opacity:.9}
+
+/* adresses */
+.places{display:grid;gap:28px}
+@media (min-width:900px){.places{grid-template-columns:1fr 1fr;gap:32px}}
+.place{border:2px solid var(--ink);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:var(--paper)}
+.place .visu{aspect-ratio:16/10;overflow:hidden;background:var(--steel);position:relative}
+.place .visu img{width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+.place .visu.sign{display:grid;place-items:center;background:linear-gradient(90deg,rgba(21,18,16,.06),rgba(255,255,255,0) 45%,rgba(21,18,16,.045)) 0 0/22px 100%,var(--steel)}
+.enseigne{width:min(72%,340px);background:#fffdf6;border-radius:10px;box-shadow:0 0 0 1px var(--line),0 0 46px rgba(255,236,170,.9),0 18px 30px -16px rgba(21,18,16,.4);padding:12px 12px}
+.enseigne .logo{width:62%;margin:14px auto;color:var(--red)}
+.place .body{padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:20px;flex:1}
+.place h3{font-size:clamp(2.6rem,5.4vw,4.2rem)}
+.place .state{display:flex;align-items:center;gap:10px;font-weight:600;font-size:.98rem;color:var(--ink-soft)}
+.place .state.is-open{color:var(--open)}
+.place address{font-style:normal;font-size:1.08rem;line-height:1.45}
+.place address small{display:block;color:var(--ink-soft);font-size:.92rem;margin-top:3px}
+.tel{font-family:var(--display);font-size:1.7rem;letter-spacing:.04em;text-decoration:none;display:inline-block}
+.tel:hover{color:var(--red-deep)}
+.hours{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.hours th,.hours td{padding:9px 0;border-top:1px solid var(--line);text-align:left;font-weight:400;vertical-align:top}
+.hours td{text-align:right;white-space:nowrap}
+.hours tr.today th,.hours tr.today td{font-weight:700}
+.hours tr.today th::after{content:"aujourd'hui";margin-left:.7em;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--ink);padding:.25em .6em .2em;border-radius:99px;font-weight:700;vertical-align:.12em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips li{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.42em .8em .36em;background:var(--steel);border-radius:99px}
+.place .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:6px}
+.place .actions .btn{flex:1 1 180px}
+
+/* commander : le papier d'emballage */
+.order{background-color:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 560 380%22 fill=%22%23ea4033%22%3E%3Cg transform=%22translate(34 70) rotate(-9) scale(0.1022)%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M1600 1079C1578 1073 1571 1057 1575 1019C1576 1000 1579 981 1580 976C1581 974 1581 968 1582 963C1583 958 1584 949 1584 944C1586 933 1589 906 1590 884C1592 849 1593 840 1594 833C1595 828 1596 819 1597 812C1597 804 1598 796 1598 792C1599 788 1600 777 1601 766C1601 755 1603 737 1603 725C1606 690 1608 667 1609 661C1609 659 1610 651 1611 644C1611 637 1612 626 1613 619C1613 612 1614 600 1615 591C1617 554 1621 506 1624 486C1626 467 1624 464 1609 467C1605 467 1599 468 1595 468C1590 468 1587 469 1582 471C1576 474 1576 475 1571 488C1563 509 1560 515 1553 528C1532 570 1499 608 1466 629C1462 632 1456 635 1453 637C1440 645 1414 655 1395 659C1382 661 1348 661 1337 659C1310 653 1289 642 1262 621C1255 614 1252 615 1242 628C1217 660 1174 683 1136 687C1112 689 1089 687 1076 680C1075 679 1071 677 1067 675C1040 663 1014 619 1009 577C1009 574 1008 568 1007 564C1004 554 1004 540 1008 525C1009 519 1010 512 1010 510C1010 503 1018 467 1022 461C1022 459 1025 453 1027 447C1029 441 1034 429 1039 420C1049 399 1049 395 1038 402C1026 411 997 425 990 425C989 425 985 426 982 427C978 429 973 429 963 430C944 431 944 430 943 455C942 465 941 475 941 479C940 483 939 487 939 489C939 490 938 494 937 497C936 499 935 504 935 506C934 508 933 512 933 514C932 516 931 521 930 526C929 531 927 538 926 542C924 545 921 556 918 564C911 583 903 604 893 624C889 631 886 638 886 639C886 639 884 642 882 646C880 649 876 655 875 659C843 721 774 792 736 803C710 810 679 792 666 762C662 754 663 738 667 730C670 724 689 704 702 694C722 678 758 635 778 604C781 600 785 594 787 592C792 585 803 564 814 544C819 535 830 509 835 497C844 473 845 471 848 459C849 453 850 447 851 447C851 446 852 442 852 438C853 434 855 428 855 424C858 413 856 408 844 403C809 389 793 360 803 327C812 295 851 272 898 272C917 272 924 274 929 281C933 286 932 296 929 305C920 324 927 338 942 334C948 333 967 323 980 314C994 305 1004 298 1012 294C1016 292 1022 289 1024 287C1034 281 1063 268 1072 264C1078 263 1084 261 1086 260C1100 254 1124 259 1137 270C1161 292 1165 326 1149 367C1147 371 1144 380 1142 385C1140 390 1137 398 1135 403C1133 408 1128 419 1125 428C1122 436 1119 445 1118 447C1115 453 1110 473 1110 476C1110 478 1109 483 1108 487C1100 521 1116 567 1139 573C1165 581 1190 568 1198 543C1201 534 1201 518 1199 504C1199 499 1198 491 1197 486C1195 472 1195 416 1196 402C1199 383 1201 373 1204 366C1205 362 1207 353 1209 347C1211 341 1213 333 1215 329C1235 282 1256 250 1286 222C1313 196 1335 183 1372 171C1395 163 1447 165 1466 173C1468 174 1474 177 1479 179C1535 203 1577 269 1587 347C1589 361 1592 361 1609 353C1635 340 1637 337 1639 305C1640 297 1641 284 1641 275C1642 266 1644 249 1645 236C1645 222 1647 207 1647 202C1648 196 1648 185 1649 176C1652 133 1666 116 1707 109C1742 104 1754 110 1757 136C1758 148 1762 149 1770 139C1783 122 1812 103 1832 98C1852 93 1886 94 1904 99C1961 118 2009 176 2021 242C2028 281 2026 333 2015 368C2013 374 2011 383 2009 388C2004 406 1984 444 1970 464C1939 507 1889 544 1844 557C1831 561 1827 561 1806 561C1780 561 1774 560 1758 552C1748 546 1747 546 1738 538C1731 532 1729 532 1727 535C1725 538 1722 559 1720 578C1719 585 1718 599 1717 610C1716 621 1714 641 1713 654C1712 667 1710 683 1709 689C1709 695 1708 705 1707 711C1706 717 1706 726 1705 731C1704 743 1701 769 1700 780C1700 785 1699 795 1698 801C1698 807 1697 815 1697 818C1697 821 1696 830 1695 837C1690 870 1686 949 1686 994C1686 1027 1686 1030 1678 1043C1664 1067 1626 1085 1600 1079ZM91 972C73 970 68 960 66 923C64 891 66 887 80 877C86 873 122 855 162 836C191 822 192 821 194 783C195 771 196 755 197 748C198 738 200 707 204 618C205 607 206 589 207 578C207 567 208 549 209 538C210 526 210 516 211 515C211 514 212 493 213 468C215 442 216 413 217 404C218 394 218 375 219 362C220 349 221 332 221 324C222 316 223 304 223 297C224 290 225 272 226 257C229 213 229 210 223 204C217 198 203 203 178 219C141 242 118 254 98 259C80 264 59 259 45 245C32 232 28 222 31 215C34 211 57 189 76 174C82 169 89 164 91 162C123 136 188 99 234 80C256 71 257 70 272 65C294 57 297 56 316 51C326 49 335 46 338 45C340 45 350 43 360 41C370 39 383 37 388 37C392 36 401 35 407 34C413 33 422 32 428 32C453 29 510 31 532 36C536 37 542 38 546 39C562 42 579 46 602 55C669 80 726 140 751 212C759 233 761 240 762 252C763 259 765 266 765 270C768 285 768 291 768 328C767 359 767 369 766 376C765 381 763 390 762 396C761 408 757 423 756 426C755 427 754 433 752 440C748 454 744 468 741 474C740 477 737 484 735 491C733 497 729 506 727 510C725 514 723 519 723 520C721 524 702 563 698 568C697 570 694 574 693 578C686 591 655 637 640 656C626 674 621 680 612 691C575 732 529 777 492 804C485 809 477 816 474 819C470 821 465 825 461 828C457 830 451 834 448 837C410 863 340 902 310 913C306 915 299 918 296 919C287 923 266 931 238 940C227 944 213 948 208 950C204 952 193 955 185 957C177 959 171 961 170 961C168 963 145 968 134 970C119 972 100 973 91 972ZM1016 834C1007 834 1006 833 1004 818C1002 801 1004 749 1007 744C1009 741 1013 740 1030 740C1055 740 1063 742 1067 751C1072 759 1071 766 1064 774C1059 779 1059 782 1064 787C1072 795 1075 806 1071 817C1066 830 1046 836 1016 834ZM1111 834C1101 832 1095 825 1090 812C1086 804 1086 769 1089 758C1090 754 1091 750 1091 748C1091 744 1095 741 1102 740C1115 739 1117 742 1114 760C1111 788 1113 808 1120 810C1129 813 1135 797 1132 777C1130 758 1130 745 1132 743C1135 740 1143 739 1148 741C1154 743 1155 746 1156 770C1158 811 1155 824 1139 832C1134 835 1118 836 1111 834ZM1278 832C1264 825 1258 813 1258 793C1258 764 1272 743 1293 740C1311 738 1321 743 1325 754C1327 763 1324 769 1313 774C1305 777 1303 776 1301 769C1298 757 1289 759 1285 773C1281 786 1283 804 1289 809C1298 818 1310 809 1302 799C1298 792 1299 791 1312 786C1324 782 1325 782 1327 797C1330 817 1325 828 1312 833C1303 836 1286 836 1278 832ZM1179 832C1176 827 1174 797 1177 765C1178 741 1178 741 1201 740C1231 739 1243 746 1244 764C1244 771 1241 780 1236 785C1230 791 1230 793 1235 799C1240 805 1242 809 1246 821C1250 833 1248 835 1233 834C1223 833 1222 832 1220 824C1218 813 1212 805 1206 805C1202 806 1201 809 1201 820C1201 833 1200 834 1190 834C1182 834 1181 834 1179 832ZM1349 833C1345 832 1343 805 1346 787C1347 783 1347 774 1348 767C1349 751 1351 743 1355 741C1357 740 1364 740 1380 740C1407 740 1408 740 1406 750C1404 759 1402 760 1394 759C1380 758 1377 758 1373 762C1366 771 1369 775 1383 774C1395 774 1397 775 1397 782C1397 791 1393 796 1385 794C1373 793 1365 802 1371 810C1374 813 1385 813 1395 810C1404 807 1406 809 1408 823C1409 834 1408 834 1377 834C1362 834 1350 834 1349 833ZM1428 833C1423 830 1420 802 1424 768C1426 739 1425 740 1452 741C1473 741 1479 742 1486 749C1495 758 1494 774 1484 785C1479 791 1479 794 1484 800C1489 807 1495 821 1495 828C1495 832 1490 834 1482 834C1471 834 1470 833 1467 823C1463 807 1457 801 1451 807C1449 809 1449 809 1449 819C1450 833 1450 834 1438 834C1434 834 1430 833 1428 833ZM1042 811C1048 808 1050 799 1044 794C1040 789 1032 791 1029 797C1025 808 1032 817 1042 811ZM1209 784C1217 778 1220 765 1215 761C1206 753 1199 761 1199 777C1199 787 1203 790 1209 784ZM1459 783C1467 774 1467 758 1457 758C1451 758 1448 762 1448 774C1447 787 1452 790 1459 783ZM334 771C338 769 345 765 350 762C355 759 361 755 363 753C410 724 467 673 498 634C526 598 530 593 545 570C556 553 576 517 580 507C581 504 584 499 586 494C588 490 592 481 594 474C597 467 600 458 602 453C604 449 607 439 609 430C611 422 614 412 615 408C623 378 626 327 622 294C612 222 570 168 509 151C502 150 493 147 488 146C477 142 446 142 435 146C411 153 403 157 395 165C386 173 385 177 382 198C381 208 379 219 379 223C378 227 377 233 377 237C376 241 375 246 375 249C374 253 373 261 369 301C367 313 365 325 365 329C364 333 363 338 362 342C362 346 361 352 360 356C360 360 359 366 359 369C356 393 352 430 351 436C350 439 349 447 348 453C347 459 346 465 346 468C346 470 345 475 345 479C344 483 343 491 342 497C342 503 340 515 339 524C338 533 336 543 336 546C335 550 334 556 334 560C333 565 332 570 332 573C331 575 331 581 330 587C329 593 328 603 327 610C327 617 326 627 325 632C324 636 323 645 322 650C320 662 317 678 315 697C313 718 309 750 308 755C306 762 308 768 311 773C316 778 322 777 334 771ZM1037 775C1047 769 1046 755 1035 756C1030 757 1029 759 1028 766C1028 775 1031 778 1037 775ZM1376 558C1404 554 1435 523 1454 479C1462 460 1461 457 1447 450C1402 429 1363 382 1350 332C1344 312 1342 304 1340 303C1338 300 1334 301 1331 304C1326 310 1311 336 1308 346C1307 348 1305 354 1303 360C1297 375 1293 396 1291 420C1288 469 1298 509 1319 534C1336 554 1353 561 1376 558ZM1823 461C1842 455 1871 422 1884 391C1886 385 1889 380 1890 377C1892 372 1897 357 1902 336C1918 271 1905 207 1874 195C1830 178 1777 251 1763 348C1756 398 1771 450 1796 461C1804 464 1811 464 1823 461ZM1466 358C1472 351 1459 312 1446 295C1430 273 1402 259 1402 273C1402 293 1427 335 1448 351C1460 360 1464 362 1466 358Z%22/%3E%3C/g%3E%3Cg transform=%22translate(314 260) rotate(-9) scale(0.1022)%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M1600 1079C1578 1073 1571 1057 1575 1019C1576 1000 1579 981 1580 976C1581 974 1581 968 1582 963C1583 958 1584 949 1584 944C1586 933 1589 906 1590 884C1592 849 1593 840 1594 833C1595 828 1596 819 1597 812C1597 804 1598 796 1598 792C1599 788 1600 777 1601 766C1601 755 1603 737 1603 725C1606 690 1608 667 1609 661C1609 659 1610 651 1611 644C1611 637 1612 626 1613 619C1613 612 1614 600 1615 591C1617 554 1621 506 1624 486C1626 467 1624 464 1609 467C1605 467 1599 468 1595 468C1590 468 1587 469 1582 471C1576 474 1576 475 1571 488C1563 509 1560 515 1553 528C1532 570 1499 608 1466 629C1462 632 1456 635 1453 637C1440 645 1414 655 1395 659C1382 661 1348 661 1337 659C1310 653 1289 642 1262 621C1255 614 1252 615 1242 628C1217 660 1174 683 1136 687C1112 689 1089 687 1076 680C1075 679 1071 677 1067 675C1040 663 1014 619 1009 577C1009 574 1008 568 1007 564C1004 554 1004 540 1008 525C1009 519 1010 512 1010 510C1010 503 1018 467 1022 461C1022 459 1025 453 1027 447C1029 441 1034 429 1039 420C1049 399 1049 395 1038 402C1026 411 997 425 990 425C989 425 985 426 982 427C978 429 973 429 963 430C944 431 944 430 943 455C942 465 941 475 941 479C940 483 939 487 939 489C939 490 938 494 937 497C936 499 935 504 935 506C934 508 933 512 933 514C932 516 931 521 930 526C929 531 927 538 926 542C924 545 921 556 918 564C911 583 903 604 893 624C889 631 886 638 886 639C886 639 884 642 882 646C880 649 876 655 875 659C843 721 774 792 736 803C710 810 679 792 666 762C662 754 663 738 667 730C670 724 689 704 702 694C722 678 758 635 778 604C781 600 785 594 787 592C792 585 803 564 814 544C819 535 830 509 835 497C844 473 845 471 848 459C849 453 850 447 851 447C851 446 852 442 852 438C853 434 855 428 855 424C858 413 856 408 844 403C809 389 793 360 803 327C812 295 851 272 898 272C917 272 924 274 929 281C933 286 932 296 929 305C920 324 927 338 942 334C948 333 967 323 980 314C994 305 1004 298 1012 294C1016 292 1022 289 1024 287C1034 281 1063 268 1072 264C1078 263 1084 261 1086 260C1100 254 1124 259 1137 270C1161 292 1165 326 1149 367C1147 371 1144 380 1142 385C1140 390 1137 398 1135 403C1133 408 1128 419 1125 428C1122 436 1119 445 1118 447C1115 453 1110 473 1110 476C1110 478 1109 483 1108 487C1100 521 1116 567 1139 573C1165 581 1190 568 1198 543C1201 534 1201 518 1199 504C1199 499 1198 491 1197 486C1195 472 1195 416 1196 402C1199 383 1201 373 1204 366C1205 362 1207 353 1209 347C1211 341 1213 333 1215 329C1235 282 1256 250 1286 222C1313 196 1335 183 1372 171C1395 163 1447 165 1466 173C1468 174 1474 177 1479 179C1535 203 1577 269 1587 347C1589 361 1592 361 1609 353C1635 340 1637 337 1639 305C1640 297 1641 284 1641 275C1642 266 1644 249 1645 236C1645 222 1647 207 1647 202C1648 196 1648 185 1649 176C1652 133 1666 116 1707 109C1742 104 1754 110 1757 136C1758 148 1762 149 1770 139C1783 122 1812 103 1832 98C1852 93 1886 94 1904 99C1961 118 2009 176 2021 242C2028 281 2026 333 2015 368C2013 374 2011 383 2009 388C2004 406 1984 444 1970 464C1939 507 1889 544 1844 557C1831 561 1827 561 1806 561C1780 561 1774 560 1758 552C1748 546 1747 546 1738 538C1731 532 1729 532 1727 535C1725 538 1722 559 1720 578C1719 585 1718 599 1717 610C1716 621 1714 641 1713 654C1712 667 1710 683 1709 689C1709 695 1708 705 1707 711C1706 717 1706 726 1705 731C1704 743 1701 769 1700 780C1700 785 1699 795 1698 801C1698 807 1697 815 1697 818C1697 821 1696 830 1695 837C1690 870 1686 949 1686 994C1686 1027 1686 1030 1678 1043C1664 1067 1626 1085 1600 1079ZM91 972C73 970 68 960 66 923C64 891 66 887 80 877C86 873 122 855 162 836C191 822 192 821 194 783C195 771 196 755 197 748C198 738 200 707 204 618C205 607 206 589 207 578C207 567 208 549 209 538C210 526 210 516 211 515C211 514 212 493 213 468C215 442 216 413 217 404C218 394 218 375 219 362C220 349 221 332 221 324C222 316 223 304 223 297C224 290 225 272 226 257C229 213 229 210 223 204C217 198 203 203 178 219C141 242 118 254 98 259C80 264 59 259 45 245C32 232 28 222 31 215C34 211 57 189 76 174C82 169 89 164 91 162C123 136 188 99 234 80C256 71 257 70 272 65C294 57 297 56 316 51C326 49 335 46 338 45C340 45 350 43 360 41C370 39 383 37 388 37C392 36 401 35 407 34C413 33 422 32 428 32C453 29 510 31 532 36C536 37 542 38 546 39C562 42 579 46 602 55C669 80 726 140 751 212C759 233 761 240 762 252C763 259 765 266 765 270C768 285 768 291 768 328C767 359 767 369 766 376C765 381 763 390 762 396C761 408 757 423 756 426C755 427 754 433 752 440C748 454 744 468 741 474C740 477 737 484 735 491C733 497 729 506 727 510C725 514 723 519 723 520C721 524 702 563 698 568C697 570 694 574 693 578C686 591 655 637 640 656C626 674 621 680 612 691C575 732 529 777 492 804C485 809 477 816 474 819C470 821 465 825 461 828C457 830 451 834 448 837C410 863 340 902 310 913C306 915 299 918 296 919C287 923 266 931 238 940C227 944 213 948 208 950C204 952 193 955 185 957C177 959 171 961 170 961C168 963 145 968 134 970C119 972 100 973 91 972ZM1016 834C1007 834 1006 833 1004 818C1002 801 1004 749 1007 744C1009 741 1013 740 1030 740C1055 740 1063 742 1067 751C1072 759 1071 766 1064 774C1059 779 1059 782 1064 787C1072 795 1075 806 1071 817C1066 830 1046 836 1016 834ZM1111 834C1101 832 1095 825 1090 812C1086 804 1086 769 1089 758C1090 754 1091 750 1091 748C1091 744 1095 741 1102 740C1115 739 1117 742 1114 760C1111 788 1113 808 1120 810C1129 813 1135 797 1132 777C1130 758 1130 745 1132 743C1135 740 1143 739 1148 741C1154 743 1155 746 1156 770C1158 811 1155 824 1139 832C1134 835 1118 836 1111 834ZM1278 832C1264 825 1258 813 1258 793C1258 764 1272 743 1293 740C1311 738 1321 743 1325 754C1327 763 1324 769 1313 774C1305 777 1303 776 1301 769C1298 757 1289 759 1285 773C1281 786 1283 804 1289 809C1298 818 1310 809 1302 799C1298 792 1299 791 1312 786C1324 782 1325 782 1327 797C1330 817 1325 828 1312 833C1303 836 1286 836 1278 832ZM1179 832C1176 827 1174 797 1177 765C1178 741 1178 741 1201 740C1231 739 1243 746 1244 764C1244 771 1241 780 1236 785C1230 791 1230 793 1235 799C1240 805 1242 809 1246 821C1250 833 1248 835 1233 834C1223 833 1222 832 1220 824C1218 813 1212 805 1206 805C1202 806 1201 809 1201 820C1201 833 1200 834 1190 834C1182 834 1181 834 1179 832ZM1349 833C1345 832 1343 805 1346 787C1347 783 1347 774 1348 767C1349 751 1351 743 1355 741C1357 740 1364 740 1380 740C1407 740 1408 740 1406 750C1404 759 1402 760 1394 759C1380 758 1377 758 1373 762C1366 771 1369 775 1383 774C1395 774 1397 775 1397 782C1397 791 1393 796 1385 794C1373 793 1365 802 1371 810C1374 813 1385 813 1395 810C1404 807 1406 809 1408 823C1409 834 1408 834 1377 834C1362 834 1350 834 1349 833ZM1428 833C1423 830 1420 802 1424 768C1426 739 1425 740 1452 741C1473 741 1479 742 1486 749C1495 758 1494 774 1484 785C1479 791 1479 794 1484 800C1489 807 1495 821 1495 828C1495 832 1490 834 1482 834C1471 834 1470 833 1467 823C1463 807 1457 801 1451 807C1449 809 1449 809 1449 819C1450 833 1450 834 1438 834C1434 834 1430 833 1428 833ZM1042 811C1048 808 1050 799 1044 794C1040 789 1032 791 1029 797C1025 808 1032 817 1042 811ZM1209 784C1217 778 1220 765 1215 761C1206 753 1199 761 1199 777C1199 787 1203 790 1209 784ZM1459 783C1467 774 1467 758 1457 758C1451 758 1448 762 1448 774C1447 787 1452 790 1459 783ZM334 771C338 769 345 765 350 762C355 759 361 755 363 753C410 724 467 673 498 634C526 598 530 593 545 570C556 553 576 517 580 507C581 504 584 499 586 494C588 490 592 481 594 474C597 467 600 458 602 453C604 449 607 439 609 430C611 422 614 412 615 408C623 378 626 327 622 294C612 222 570 168 509 151C502 150 493 147 488 146C477 142 446 142 435 146C411 153 403 157 395 165C386 173 385 177 382 198C381 208 379 219 379 223C378 227 377 233 377 237C376 241 375 246 375 249C374 253 373 261 369 301C367 313 365 325 365 329C364 333 363 338 362 342C362 346 361 352 360 356C360 360 359 366 359 369C356 393 352 430 351 436C350 439 349 447 348 453C347 459 346 465 346 468C346 470 345 475 345 479C344 483 343 491 342 497C342 503 340 515 339 524C338 533 336 543 336 546C335 550 334 556 334 560C333 565 332 570 332 573C331 575 331 581 330 587C329 593 328 603 327 610C327 617 326 627 325 632C324 636 323 645 322 650C320 662 317 678 315 697C313 718 309 750 308 755C306 762 308 768 311 773C316 778 322 777 334 771ZM1037 775C1047 769 1046 755 1035 756C1030 757 1029 759 1028 766C1028 775 1031 778 1037 775ZM1376 558C1404 554 1435 523 1454 479C1462 460 1461 457 1447 450C1402 429 1363 382 1350 332C1344 312 1342 304 1340 303C1338 300 1334 301 1331 304C1326 310 1311 336 1308 346C1307 348 1305 354 1303 360C1297 375 1293 396 1291 420C1288 469 1298 509 1319 534C1336 554 1353 561 1376 558ZM1823 461C1842 455 1871 422 1884 391C1886 385 1889 380 1890 377C1892 372 1897 357 1902 336C1918 271 1905 207 1874 195C1830 178 1777 251 1763 348C1756 398 1771 450 1796 461C1804 464 1811 464 1823 461ZM1466 358C1472 351 1459 312 1446 295C1430 273 1402 259 1402 273C1402 293 1427 335 1448 351C1460 360 1464 362 1466 358Z%22/%3E%3C/g%3E%3C/svg%3E");background-size:430px auto;padding-block:clamp(64px,9vw,128px)}
+.ticket{max-width:760px;margin-inline:auto;background:var(--paper);border-radius:14px;box-shadow:0 0 0 2px var(--ink),0 30px 60px -30px rgba(21,18,16,.45);overflow:hidden;text-align:center}
+.ticket .in{padding:clamp(28px,5vw,52px) clamp(20px,5vw,56px)}
+.ticket h2{font-size:clamp(3.2rem,9vw,6.4rem)}
+.ticket p{margin:14px auto 0;max-width:30em;color:var(--ink-soft)}
+.ticket .go{display:grid;gap:14px;margin-top:28px}
+@media (min-width:620px){.ticket .go{grid-template-columns:1fr 1fr}}
+.ticket .go .btn{flex-direction:column;gap:0;min-height:76px;line-height:1.15}
+.ticket .go .btn small{font-family:var(--body);font-weight:600;font-size:.74rem;letter-spacing:.1em;opacity:.92}
+.ticket .fine{font-size:.88rem;margin-top:22px}
+.ticket .fine a{font-weight:700;white-space:nowrap}
+
+/* pied */
+footer{background:var(--ink);color:#fff;padding-block:0 110px}
+footer .wrap{padding-top:clamp(40px,6vw,72px);display:grid;gap:36px}
+@media (min-width:820px){footer .wrap{grid-template-columns:1.2fr 1fr 1fr;gap:48px}footer{padding-bottom:48px}}
+footer .logo{width:170px;color:#fff}
+footer .tagline{margin-top:16px;font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;font-size:1.1rem;color:rgba(255,255,255,.75)}
+footer h3{font-size:1.5rem;letter-spacing:.03em;margin-bottom:10px}
+footer p,footer li{color:rgba(255,255,255,.78);font-size:.95rem}
+footer a{color:#fff;text-underline-offset:3px}
+footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.18);padding-top:20px;font-size:.84rem;color:rgba(255,255,255,.6);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+/* barre d'action mobile */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.dock .btn{flex:1;min-height:48px;font-size:1.05rem}
+@media (max-width:760px){.dock{display:flex}}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="drop-logo" viewBox="0 0 2054 1108"><path fill-rule="evenodd" d="M1600 1079C1578 1073 1571 1057 1575 1019C1576 1000 1579 981 1580 976C1581 974 1581 968 1582 963C1583 958 1584 949 1584 944C1586 933 1589 906 1590 884C1592 849 1593 840 1594 833C1595 828 1596 819 1597 812C1597 804 1598 796 1598 792C1599 788 1600 777 1601 766C1601 755 1603 737 1603 725C1606 690 1608 667 1609 661C1609 659 1610 651 1611 644C1611 637 1612 626 1613 619C1613 612 1614 600 1615 591C1617 554 1621 506 1624 486C1626 467 1624 464 1609 467C1605 467 1599 468 1595 468C1590 468 1587 469 1582 471C1576 474 1576 475 1571 488C1563 509 1560 515 1553 528C1532 570 1499 608 1466 629C1462 632 1456 635 1453 637C1440 645 1414 655 1395 659C1382 661 1348 661 1337 659C1310 653 1289 642 1262 621C1255 614 1252 615 1242 628C1217 660 1174 683 1136 687C1112 689 1089 687 1076 680C1075 679 1071 677 1067 675C1040 663 1014 619 1009 577C1009 574 1008 568 1007 564C1004 554 1004 540 1008 525C1009 519 1010 512 1010 510C1010 503 1018 467 1022 461C1022 459 1025 453 1027 447C1029 441 1034 429 1039 420C1049 399 1049 395 1038 402C1026 411 997 425 990 425C989 425 985 426 982 427C978 429 973 429 963 430C944 431 944 430 943 455C942 465 941 475 941 479C940 483 939 487 939 489C939 490 938 494 937 497C936 499 935 504 935 506C934 508 933 512 933 514C932 516 931 521 930 526C929 531 927 538 926 542C924 545 921 556 918 564C911 583 903 604 893 624C889 631 886 638 886 639C886 639 884 642 882 646C880 649 876 655 875 659C843 721 774 792 736 803C710 810 679 792 666 762C662 754 663 738 667 730C670 724 689 704 702 694C722 678 758 635 778 604C781 600 785 594 787 592C792 585 803 564 814 544C819 535 830 509 835 497C844 473 845 471 848 459C849 453 850 447 851 447C851 446 852 442 852 438C853 434 855 428 855 424C858 413 856 408 844 403C809 389 793 360 803 327C812 295 851 272 898 272C917 272 924 274 929 281C933 286 932 296 929 305C920 324 927 338 942 334C948 333 967 323 980 314C994 305 1004 298 1012 294C1016 292 1022 289 1024 287C1034 281 1063 268 1072 264C1078 263 1084 261 1086 260C1100 254 1124 259 1137 270C1161 292 1165 326 1149 367C1147 371 1144 380 1142 385C1140 390 1137 398 1135 403C1133 408 1128 419 1125 428C1122 436 1119 445 1118 447C1115 453 1110 473 1110 476C1110 478 1109 483 1108 487C1100 521 1116 567 1139 573C1165 581 1190 568 1198 543C1201 534 1201 518 1199 504C1199 499 1198 491 1197 486C1195 472 1195 416 1196 402C1199 383 1201 373 1204 366C1205 362 1207 353 1209 347C1211 341 1213 333 1215 329C1235 282 1256 250 1286 222C1313 196 1335 183 1372 171C1395 163 1447 165 1466 173C1468 174 1474 177 1479 179C1535 203 1577 269 1587 347C1589 361 1592 361 1609 353C1635 340 1637 337 1639 305C1640 297 1641 284 1641 275C1642 266 1644 249 1645 236C1645 222 1647 207 1647 202C1648 196 1648 185 1649 176C1652 133 1666 116 1707 109C1742 104 1754 110 1757 136C1758 148 1762 149 1770 139C1783 122 1812 103 1832 98C1852 93 1886 94 1904 99C1961 118 2009 176 2021 242C2028 281 2026 333 2015 368C2013 374 2011 383 2009 388C2004 406 1984 444 1970 464C1939 507 1889 544 1844 557C1831 561 1827 561 1806 561C1780 561 1774 560 1758 552C1748 546 1747 546 1738 538C1731 532 1729 532 1727 535C1725 538 1722 559 1720 578C1719 585 1718 599 1717 610C1716 621 1714 641 1713 654C1712 667 1710 683 1709 689C1709 695 1708 705 1707 711C1706 717 1706 726 1705 731C1704 743 1701 769 1700 780C1700 785 1699 795 1698 801C1698 807 1697 815 1697 818C1697 821 1696 830 1695 837C1690 870 1686 949 1686 994C1686 1027 1686 1030 1678 1043C1664 1067 1626 1085 1600 1079ZM91 972C73 970 68 960 66 923C64 891 66 887 80 877C86 873 122 855 162 836C191 822 192 821 194 783C195 771 196 755 197 748C198 738 200 707 204 618C205 607 206 589 207 578C207 567 208 549 209 538C210 526 210 516 211 515C211 514 212 493 213 468C215 442 216 413 217 404C218 394 218 375 219 362C220 349 221 332 221 324C222 316 223 304 223 297C224 290 225 272 226 257C229 213 229 210 223 204C217 198 203 203 178 219C141 242 118 254 98 259C80 264 59 259 45 245C32 232 28 222 31 215C34 211 57 189 76 174C82 169 89 164 91 162C123 136 188 99 234 80C256 71 257 70 272 65C294 57 297 56 316 51C326 49 335 46 338 45C340 45 350 43 360 41C370 39 383 37 388 37C392 36 401 35 407 34C413 33 422 32 428 32C453 29 510 31 532 36C536 37 542 38 546 39C562 42 579 46 602 55C669 80 726 140 751 212C759 233 761 240 762 252C763 259 765 266 765 270C768 285 768 291 768 328C767 359 767 369 766 376C765 381 763 390 762 396C761 408 757 423 756 426C755 427 754 433 752 440C748 454 744 468 741 474C740 477 737 484 735 491C733 497 729 506 727 510C725 514 723 519 723 520C721 524 702 563 698 568C697 570 694 574 693 578C686 591 655 637 640 656C626 674 621 680 612 691C575 732 529 777 492 804C485 809 477 816 474 819C470 821 465 825 461 828C457 830 451 834 448 837C410 863 340 902 310 913C306 915 299 918 296 919C287 923 266 931 238 940C227 944 213 948 208 950C204 952 193 955 185 957C177 959 171 961 170 961C168 963 145 968 134 970C119 972 100 973 91 972ZM1016 834C1007 834 1006 833 1004 818C1002 801 1004 749 1007 744C1009 741 1013 740 1030 740C1055 740 1063 742 1067 751C1072 759 1071 766 1064 774C1059 779 1059 782 1064 787C1072 795 1075 806 1071 817C1066 830 1046 836 1016 834ZM1111 834C1101 832 1095 825 1090 812C1086 804 1086 769 1089 758C1090 754 1091 750 1091 748C1091 744 1095 741 1102 740C1115 739 1117 742 1114 760C1111 788 1113 808 1120 810C1129 813 1135 797 1132 777C1130 758 1130 745 1132 743C1135 740 1143 739 1148 741C1154 743 1155 746 1156 770C1158 811 1155 824 1139 832C1134 835 1118 836 1111 834ZM1278 832C1264 825 1258 813 1258 793C1258 764 1272 743 1293 740C1311 738 1321 743 1325 754C1327 763 1324 769 1313 774C1305 777 1303 776 1301 769C1298 757 1289 759 1285 773C1281 786 1283 804 1289 809C1298 818 1310 809 1302 799C1298 792 1299 791 1312 786C1324 782 1325 782 1327 797C1330 817 1325 828 1312 833C1303 836 1286 836 1278 832ZM1179 832C1176 827 1174 797 1177 765C1178 741 1178 741 1201 740C1231 739 1243 746 1244 764C1244 771 1241 780 1236 785C1230 791 1230 793 1235 799C1240 805 1242 809 1246 821C1250 833 1248 835 1233 834C1223 833 1222 832 1220 824C1218 813 1212 805 1206 805C1202 806 1201 809 1201 820C1201 833 1200 834 1190 834C1182 834 1181 834 1179 832ZM1349 833C1345 832 1343 805 1346 787C1347 783 1347 774 1348 767C1349 751 1351 743 1355 741C1357 740 1364 740 1380 740C1407 740 1408 740 1406 750C1404 759 1402 760 1394 759C1380 758 1377 758 1373 762C1366 771 1369 775 1383 774C1395 774 1397 775 1397 782C1397 791 1393 796 1385 794C1373 793 1365 802 1371 810C1374 813 1385 813 1395 810C1404 807 1406 809 1408 823C1409 834 1408 834 1377 834C1362 834 1350 834 1349 833ZM1428 833C1423 830 1420 802 1424 768C1426 739 1425 740 1452 741C1473 741 1479 742 1486 749C1495 758 1494 774 1484 785C1479 791 1479 794 1484 800C1489 807 1495 821 1495 828C1495 832 1490 834 1482 834C1471 834 1470 833 1467 823C1463 807 1457 801 1451 807C1449 809 1449 809 1449 819C1450 833 1450 834 1438 834C1434 834 1430 833 1428 833ZM1042 811C1048 808 1050 799 1044 794C1040 789 1032 791 1029 797C1025 808 1032 817 1042 811ZM1209 784C1217 778 1220 765 1215 761C1206 753 1199 761 1199 777C1199 787 1203 790 1209 784ZM1459 783C1467 774 1467 758 1457 758C1451 758 1448 762 1448 774C1447 787 1452 790 1459 783ZM334 771C338 769 345 765 350 762C355 759 361 755 363 753C410 724 467 673 498 634C526 598 530 593 545 570C556 553 576 517 580 507C581 504 584 499 586 494C588 490 592 481 594 474C597 467 600 458 602 453C604 449 607 439 609 430C611 422 614 412 615 408C623 378 626 327 622 294C612 222 570 168 509 151C502 150 493 147 488 146C477 142 446 142 435 146C411 153 403 157 395 165C386 173 385 177 382 198C381 208 379 219 379 223C378 227 377 233 377 237C376 241 375 246 375 249C374 253 373 261 369 301C367 313 365 325 365 329C364 333 363 338 362 342C362 346 361 352 360 356C360 360 359 366 359 369C356 393 352 430 351 436C350 439 349 447 348 453C347 459 346 465 346 468C346 470 345 475 345 479C344 483 343 491 342 497C342 503 340 515 339 524C338 533 336 543 336 546C335 550 334 556 334 560C333 565 332 570 332 573C331 575 331 581 330 587C329 593 328 603 327 610C327 617 326 627 325 632C324 636 323 645 322 650C320 662 317 678 315 697C313 718 309 750 308 755C306 762 308 768 311 773C316 778 322 777 334 771ZM1037 775C1047 769 1046 755 1035 756C1030 757 1029 759 1028 766C1028 775 1031 778 1037 775ZM1376 558C1404 554 1435 523 1454 479C1462 460 1461 457 1447 450C1402 429 1363 382 1350 332C1344 312 1342 304 1340 303C1338 300 1334 301 1331 304C1326 310 1311 336 1308 346C1307 348 1305 354 1303 360C1297 375 1293 396 1291 420C1288 469 1298 509 1319 534C1336 554 1353 561 1376 558ZM1823 461C1842 455 1871 422 1884 391C1886 385 1889 380 1890 377C1892 372 1897 357 1902 336C1918 271 1905 207 1874 195C1830 178 1777 251 1763 348C1756 398 1771 450 1796 461C1804 464 1811 464 1823 461ZM1466 358C1472 351 1459 312 1446 295C1430 273 1402 259 1402 273C1402 293 1427 335 1448 351C1460 360 1464 362 1466 358Z"/></symbol>
+</svg>
+
+<span class="checker" aria-hidden="true"></span>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#accueil" aria-label="Drop Burger, retour en haut de page"><svg class="logo" viewBox="0 0 2054 1108" role="img" aria-label="Drop Burger"><use href="#drop-logo"/></svg></a>
+    <nav aria-label="Navigation principale">
+      <a href="#carte">La carte</a>
+      <a href="#esprit">L'esprit Drop</a>
+      <a href="#adresses">Nos adresses</a>
+    </nav>
+    <a class="btn red sm" href="#commander">Commander</a>
+  </div>
+</header>
+
+<main id="accueil">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow"><span>Boulogne-Billancourt</span><span aria-hidden="true">/</span><span>Puteaux</span></p>
+      <h1><span>Smash</span><span>Burgers</span><span class="r">&amp; Fries</span></h1>
+      <p class="lede">Des smash burgers à la viande fraîche, hachée avant chaque service, et des frites maison. Deux adresses dans les Hauts-de-Seine.</p>
+      <div class="cta-row">
+        <a class="btn red" href="#commander">Commander</a>
+        <a class="btn" href="#carte">Voir la carte</a>
+      </div>
+      <ul class="status-list">
+        <li><a href="#boulogne" data-place="boulogne"><span class="dot" aria-hidden="true"></span><b>Boulogne</b><span class="st" data-status>Ouvert tous les jours</span></a></li>
+        <li><a href="#puteaux" data-place="puteaux"><span class="dot" aria-hidden="true"></span><b>Puteaux</b><span class="st" data-status>Du mardi au dimanche</span></a></li>
+      </ul>
+    </div>
+
+    <button class="lightbox" id="smash" type="button" aria-describedby="smash-count">
+      <span class="frame" aria-hidden="true"><span class="checker sm"></span></span>
+      <span class="photo"><img src="img/hero.jpg" width="896" height="1344" alt="Une main appuie sur un smash burger : deux steaks, cheddar fondu, oignon et ketchup, posé sur le papier Drop Burger." fetchpriority="high"></span>
+      <span class="frame b" aria-hidden="true"><span class="checker sm"></span></span>
+      <span class="sticker"><b id="smash-label">Appuie</b><i id="smash-sub">pour smasher</i></span>
+      <span class="sr" id="smash-count" aria-live="polite"></span>
+    </button>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true">
+  <div class="track">
+    <ul><li>Smash burgers &amp; fries</li><li>Sur place</li><li>À emporter</li><li>Livraison</li><li>Boulogne-Billancourt</li><li>Puteaux</li></ul>
+    <ul><li>Smash burgers &amp; fries</li><li>Sur place</li><li>À emporter</li><li>Livraison</li><li>Boulogne-Billancourt</li><li>Puteaux</li></ul>
+    <ul><li>Smash burgers &amp; fries</li><li>Sur place</li><li>À emporter</li><li>Livraison</li><li>Boulogne-Billancourt</li><li>Puteaux</li></ul>
+    <ul><li>Smash burgers &amp; fries</li><li>Sur place</li><li>À emporter</li><li>Livraison</li><li>Boulogne-Billancourt</li><li>Puteaux</li></ul>
+  </div>
+</div>
+
+<section id="carte">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>La carte</h2>
+      <p>Une carte courte. Chaque burger se prend seul ou en menu, avec frites et boisson.</p>
+    </div>
+
+    <div class="carte-grid">
+      <div>
+        <div class="cols"><h3>Burgers</h3><span>Seul</span><span>Menu</span></div>
+        <ul class="menu">
+          <li>
+            <h4>Original</h4>
+            <span class="price solo">7,00<small>€</small></span><span class="price full">10,00<small>€</small></span>
+            <p>Bun, 2 steaks, 2 American cheese, pickles, oignons, original sauce.</p>
+          </li>
+          <li>
+            <h4>Triple Cheese</h4>
+            <span class="price solo">9,90<small>€</small></span><span class="price full">12,90<small>€</small></span>
+            <p>Bun, 3 steaks, 3 American cheese, pickles, oignons, ketchup, yellow moutarde.</p>
+          </li>
+          <li>
+            <h4>Bacon</h4>
+            <span class="price solo">9,90<small>€</small></span><span class="price full">12,90<small>€</small></span>
+            <p>Bun, 2 steaks, 2 American cheese, pickles, oignons, bacon au sirop d'érable, original sauce, sauce BBQ.</p>
+          </li>
+          <li>
+            <h4>Jalapeño <span class="tag hot">Épicé</span></h4>
+            <span class="price solo">8,90<small>€</small></span><span class="price full">11,90<small>€</small></span>
+            <p>Bun, 2 steaks, 2 cheddar, oignons, jalapeños, sauce mayo sriracha.</p>
+          </li>
+          <li>
+            <h4>Fried Chicken</h4>
+            <span class="price solo">8,90<small>€</small></span><span class="price full">11,90<small>€</small></span>
+            <p>Bun, poulet frit, cheddar, pickles, sauce mayo sriracha.</p>
+          </li>
+          <li>
+            <h4>Black Truffle</h4>
+            <span class="price solo">9,50<small>€</small></span><span class="price full">12,50<small>€</small></span>
+            <p>Bun, 2 steaks, cheddar, beignet d'oignon, salade, truffle mayonnaise.</p>
+          </li>
+          <li>
+            <h4>Veggie Burger <span class="tag veg">Veggie</span></h4>
+            <span class="price solo">9,50<small>€</small></span><span class="price full">12,50<small>€</small></span>
+            <p>Bun, suprême pané veggie, cheddar, pickles, salade, sauce mayo sriracha.</p>
+          </li>
+        </ul>
+        <p class="menu-note"><b>Menu</b> : burger, frites et boisson. Prix de la carte en restaurant ; ils peuvent être différents en livraison.</p>
+      </div>
+
+      <div class="aside">
+        <figure class="shot a">
+          <img src="img/chicken.jpg" width="896" height="1344" loading="lazy" alt="Le Fried Chicken : poulet frit croustillant, cheddar, salade et sauce, servi avec des frites sur le papier Drop Burger.">
+          <figcaption>Fried Chicken</figcaption>
+        </figure>
+        <div class="sides">
+          <div>
+            <div class="row"><h3>Fries</h3><span class="price">3,00<small>€</small></span></div>
+            <p>French fries ou Cajun fries. Maison.</p>
+          </div>
+          <div>
+            <div class="row"><h3>Drinks</h3><span class="price">2,00<small>€</small></span></div>
+            <p>Sodas, thé glacé, eaux.</p>
+          </div>
+          <div>
+            <div class="row"><h3>Desserts</h3><span class="price">4,90<small>€</small></span></div>
+            <p>Ice Cookie vanille ou chocolat : double cookies moelleux avec un cœur glacé à la vanille.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="duo">
+      <figure class="shot j">
+        <img src="img/jalapeno.jpg" width="896" height="1344" loading="lazy" alt="Le Jalapeño sur un plateau avec des Cajun fries.">
+        <figcaption>Jalapeño</figcaption>
+      </figure>
+      <figure class="shot f">
+        <img src="img/paper.jpg" width="896" height="1344" loading="lazy" alt="Des frites maison devant le papier imprimé Drop Burger.">
+        <figcaption>Fries</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="esprit" id="esprit">
+  <div class="wrap esprit-grid">
+    <figure class="shot">
+      <img src="img/macro.jpg" width="896" height="1344" loading="lazy" alt="Gros plan sur un smash burger : deux steaks à la croûte grillée et du cheddar fondu.">
+    </figure>
+    <div>
+      <h2>Peu de choses. <em>Bien faites.</em></h2>
+      <p class="intro">Une carte courte, des produits de qualité, et la même attention chaque jour à l'accueil et à la propreté. C'est tout l'esprit Drop.</p>
+      <ul class="points">
+        <li><h3>Viande fraîche</h3><p>Hachée avant chaque service, puis écrasée sur la plaque. C'est ça, un smash.</p></li>
+        <li><h3>Frites maison</h3><p>Nature ou Cajun, au choix.</p></li>
+        <li><h3>Carte courte</h3><p>Du bœuf, du poulet frit, un veggie. Pas besoin de plus.</p></li>
+        <li><h3>Comme on veut</h3><p>Sur place, à emporter ou en livraison, dans les deux restaurants.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="avis" aria-labelledby="avis-t">
+  <div class="wrap">
+    <h2 id="avis-t">Ce qu'en disent ceux qui ont goûté</h2>
+    <div class="avis-grid">
+      <a class="note" href="https://www.google.com/maps/search/?api=1&amp;query=DROP+BURGER+21+Rue+des+4+Chemin%C3%A9es+92100+Boulogne-Billancourt" target="_blank" rel="noopener">
+        <span class="big">4,8<small>/5</small></span>
+        <span class="stars" style="--w:96%" aria-hidden="true">★★★★★</span>
+        <b>Boulogne-Billancourt</b>
+        <span class="c">1 724 avis sur Google · <u>lire les avis</u></span>
+      </a>
+      <a class="note" href="https://www.google.com/maps/search/?api=1&amp;query=Drop+burger+16+Rue+Marcelin+Berthelot+92800+Puteaux" target="_blank" rel="noopener">
+        <span class="big">4,9<small>/5</small></span>
+        <span class="stars" style="--w:98%" aria-hidden="true">★★★★★</span>
+        <b>Puteaux</b>
+        <span class="c">471 avis sur Google · <u>lire les avis</u></span>
+      </a>
+    </div>
+    <p class="src">Notes Google relevées le 2 décembre 2026.</p>
+  </div>
+</section>
+
+<section id="adresses">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Venir manger nos smashs</h2>
+      <p>Deux restaurants, la même carte.</p>
+    </div>
+
+    <div class="places">
+      <article class="place" id="boulogne" data-place="boulogne">
+        <div class="visu"><img src="img/facade.jpg" width="900" height="1125" loading="lazy" alt="La façade blanche du Drop Burger de Boulogne-Billancourt, au numéro 21, avec son enseigne rouge."></div>
+        <div class="body">
+          <h3>Boulogne</h3>
+          <p class="state"><span class="dot" aria-hidden="true"></span><span data-status>Ouvert tous les jours</span></p>
+          <address>21 rue des 4 Cheminées<br>92100 Boulogne-Billancourt<small>Métro Marcel Sembat</small></address>
+          <div><a class="tel" href="tel:+33140915602">01 40 91 56 02</a></div>
+          <table class="hours">
+            <caption class="sr">Horaires de Boulogne-Billancourt</caption>
+            <tbody>
+              <tr data-days="1,2,3,4"><th scope="row">Lundi au jeudi</th><td>11h30 – 23h</td></tr>
+              <tr data-days="5,6"><th scope="row">Vendredi, samedi</th><td>11h30 – 23h30</td></tr>
+              <tr data-days="0"><th scope="row">Dimanche</th><td>18h30 – 23h</td></tr>
+            </tbody>
+          </table>
+          <ul class="chips"><li>Sur place</li><li>À emporter</li><li>Livraison</li></ul>
+          <div class="actions">
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=DROP+BURGER+21+Rue+des+4+Chemin%C3%A9es+92100+Boulogne-Billancourt" target="_blank" rel="noopener">Itinéraire <span class="arr" aria-hidden="true">↗</span></a>
+            <a class="btn red" href="https://www.ubereats.com/fr/store/drop-burger/IKE-UzC1QcmmmA3Z-5lliA" target="_blank" rel="noopener">Commander <span class="arr" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="place" id="puteaux" data-place="puteaux">
+        <div class="visu sign" aria-hidden="true">
+          <div class="enseigne"><span class="checker sm"></span><svg class="logo" viewBox="0 0 2054 1108"><use href="#drop-logo"/></svg><span class="checker sm"></span></div>
+        </div>
+        <div class="body">
+          <h3>Puteaux</h3>
+          <p class="state"><span class="dot" aria-hidden="true"></span><span data-status>Ouvert du mardi au dimanche</span></p>
+          <address>16 rue Marcelin Berthelot<br>92800 Puteaux<small>Tout près de La Défense</small></address>
+          <table class="hours">
+            <caption class="sr">Horaires de Puteaux</caption>
+            <tbody>
+              <tr data-days="1"><th scope="row">Lundi</th><td>Fermé</td></tr>
+              <tr data-days="2,3,4,5"><th scope="row">Mardi au vendredi</th><td>12h – 15h<br>18h30 – 23h</td></tr>
+              <tr data-days="6,0"><th scope="row">Samedi, dimanche</th><td>18h – 23h</td></tr>
+            </tbody>
+          </table>
+          <ul class="chips"><li>Sur place</li><li>À emporter</li><li>Livraison</li></ul>
+          <div class="actions">
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Drop+burger+16+Rue+Marcelin+Berthelot+92800+Puteaux" target="_blank" rel="noopener">Itinéraire <span class="arr" aria-hidden="true">↗</span></a>
+            <a class="btn red" href="https://www.ubereats.com/fr/store/drop-burger/2zCPFVgJTq2ZyyVG4NZXhg" target="_blank" rel="noopener">Commander <span class="arr" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="order" id="commander">
+  <div class="wrap">
+    <div class="ticket">
+      <span class="checker" aria-hidden="true"></span>
+      <div class="in">
+        <h2>Commander</h2>
+        <p>À emporter ou en livraison avec Uber Eats. Choisir son restaurant :</p>
+        <div class="go">
+          <a class="btn red" href="https://www.ubereats.com/fr/store/drop-burger/IKE-UzC1QcmmmA3Z-5lliA" target="_blank" rel="noopener">Boulogne-Billancourt<small>sur Uber Eats ↗</small></a>
+          <a class="btn red" href="https://www.ubereats.com/fr/store/drop-burger/2zCPFVgJTq2ZyyVG4NZXhg" target="_blank" rel="noopener">Puteaux<small>sur Uber Eats ↗</small></a>
+        </div>
+        <p class="fine">Sur place ou à emporter aux deux adresses. Une question ? Boulogne : <a href="tel:+33140915602">01 40 91 56 02</a></p>
+      </div>
+      <span class="checker" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span class="checker" aria-hidden="true"></span>
+  <div class="wrap">
+    <div>
+      <svg class="logo" viewBox="0 0 2054 1108" role="img" aria-label="Drop Burger"><use href="#drop-logo"/></svg>
+      <p class="tagline">Smash burgers &amp; fries</p>
+    </div>
+    <div>
+      <h3>Boulogne</h3>
+      <p>21 rue des 4 Cheminées<br>92100 Boulogne-Billancourt<br><a href="tel:+33140915602">01 40 91 56 02</a></p>
+      <p style="margin-top:10px">Lun–jeu 11h30–23h<br>Ven–sam 11h30–23h30<br>Dim 18h30–23h</p>
+    </div>
+    <div>
+      <h3>Puteaux</h3>
+      <p>16 rue Marcelin Berthelot<br>92800 Puteaux</p>
+      <p style="margin-top:10px">Mar–ven 12h–15h, 18h30–23h<br>Sam–dim 18h–23h<br>Fermé le lundi</p>
+    </div>
+    <p class="legal"><span>© 2026 Drop Burger</span><span><a href="#carte">La carte</a> · <a href="#adresses">Nos adresses</a> · <a href="#commander">Commander</a></span></p>
+  </div>
+</footer>
+
+<div class="dock">
+  <a class="btn" href="#carte">La carte</a>
+  <a class="btn red" href="#commander">Commander</a>
+</div>
+
+<script type="application/ld+json">
+[
+ {"@context":"https://schema.org","@type":"FastFoodRestaurant","name":"Drop Burger Boulogne-Billancourt","servesCuisine":["Smash burger","Burger"],"telephone":"+33140915602",
+  "address":{"@type":"PostalAddress","streetAddress":"21 rue des 4 Cheminées","postalCode":"92100","addressLocality":"Boulogne-Billancourt","addressCountry":"FR"},
+  "openingHoursSpecification":[
+   {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"11:30","closes":"23:00"},
+   {"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"11:30","closes":"23:30"},
+   {"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"18:30","closes":"23:00"}]},
+ {"@context":"https://schema.org","@type":"FastFoodRestaurant","name":"Drop Burger Puteaux","servesCuisine":["Smash burger","Burger"],
+  "address":{"@type":"PostalAddress","streetAddress":"16 rue Marcelin Berthelot","postalCode":"92800","addressLocality":"Puteaux","addressCountry":"FR"},
+  "openingHoursSpecification":[
+   {"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday"],"opens":"12:00","closes":"15:00"},
+   {"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday"],"opens":"18:30","closes":"23:00"},
+   {"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday"],"opens":"18:00","closes":"23:00"}]}
+]
+</script>
+
+<script>
+(function(){
+  /* Horaires en minutes depuis minuit, index 0 = dimanche. Source : fiches Google des deux restaurants, 2 déc. 2026. */
+  var HOURS = {
+    boulogne: [[[1110,1380]],[[690,1380]],[[690,1380]],[[690,1380]],[[690,1380]],[[690,1410]],[[690,1410]]],
+    puteaux:  [[[1080,1380]],[],[[720,900],[1110,1380]],[[720,900],[1110,1380]],[[720,900],[1110,1380]],[[720,900],[1110,1380]],[[1080,1380]]]
+  };
+  var DAYS = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+
+  function parisNow(){
+    try{
+      var parts = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+      var v = {}; parts.forEach(function(p){ v[p.type] = p.value; });
+      var day = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(v.weekday);
+      var h = parseInt(v.hour,10) % 24;
+      if (day < 0 || isNaN(h)) return null;
+      return {day:day, min:h*60 + parseInt(v.minute,10)};
+    }catch(e){ return null; }
+  }
+  function fmt(m){ var h = Math.floor(m/60), mm = m%60; return h + 'h' + (mm ? (mm<10?'0':'') + mm : ''); }
+
+  function statusOf(key, now){
+    var today = HOURS[key][now.day], i;
+    for (i=0;i<today.length;i++) if (now.min >= today[i][0] && now.min < today[i][1]) return {open:true, text:'Ouvert · ferme à ' + fmt(today[i][1])};
+    for (i=0;i<today.length;i++) if (now.min < today[i][0]) return {open:false, text:'Fermé · ouvre à ' + fmt(today[i][0])};
+    for (i=1;i<=7;i++){
+      var d = (now.day+i)%7;
+      if (HOURS[key][d].length) return {open:false, text:'Fermé · ouvre ' + (i===1 ? 'demain' : DAYS[d]) + ' à ' + fmt(HOURS[key][d][0][0])};
+    }
+    return null;
+  }
+
+  function refresh(){
+    var now = parisNow(); if (!now) return;
+    document.querySelectorAll('[data-place]').forEach(function(el){
+      var s = statusOf(el.getAttribute('data-place'), now); if (!s) return;
+      var out = el.querySelector('[data-status]'); if (out) out.textContent = s.text;
+      var holder = el.classList.contains('place') ? el.querySelector('.state') : el;
+      holder.classList.toggle('is-open', s.open);
+      holder.classList.toggle('is-closed', !s.open);
+      el.querySelectorAll('tr[data-days]').forEach(function(tr){
+        tr.classList.toggle('today', tr.getAttribute('data-days').split(',').indexOf(String(now.day)) > -1);
+      });
+    });
+  }
+  refresh();
+  setInterval(refresh, 30000);
+
+  /* Le burger de l'accueil se smashe. */
+  var box = document.getElementById('smash'), n = 0;
+  if (box){
+    var label = document.getElementById('smash-label'), sub = document.getElementById('smash-sub'), live = document.getElementById('smash-count');
+    box.addEventListener('click', function(){
+      n++;
+      box.classList.remove('smash'); void box.offsetWidth; box.classList.add('smash');
+      label.textContent = 'Smash';
+      sub.textContent = n === 1 ? 'et un' : '× ' + n;
+      live.textContent = 'Burger smashé ' + n + ' fois';
+    });
+  }
+})();
+</script>
+</body>
+</html>
