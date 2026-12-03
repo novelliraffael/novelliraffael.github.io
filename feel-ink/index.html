@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Feel'ink Tattoo, Le Plessis-Robinson</title>
+<meta name="description" content="Feel'ink Tattoo, salon de tatouage et piercing au Plessis-Robinson : projets personnalisés, hygiène garantie, matériel stérile à usage unique. 8 place François Spoerry.">
+<meta property="og:title" content="Tatouage et piercing au Plessis-Robinson | Feel'ink Tattoo">
+<meta property="og:description" content="Projets personnalisés, hygiène garantie, matériel stérile à usage unique. 8 place François Spoerry, Le Plessis-Robinson.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta name="theme-color" content="#0D0E10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div role="note" style="background:#111;color:#fff;font:500 14px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;padding:9px 16px;text-align:center">Maquette de démonstration réalisée par Taricas Communication. Ce n'est pas le site officiel de Feel'ink Tattoo.</div>
+
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<!-- Le tracé : un trait rouge qui avance avec le défilement, comme une ligne qu'on encre -->
+<div class="trace" id="trace" aria-hidden="true"></div>
+<!-- Le fil : sur grand écran, un rail à gauche qui indique où l'on est. Rempli par main.js. -->
+<nav class="fil" id="fil" aria-label="Sections de la page"></nav>
+
+<!-- ============ EN-TÊTE ============ -->
+<header class="entete" id="entete">
+  <div class="entete-ligne">
+    <a class="logo" href="#accueil" aria-label="Feel'ink Tattoo, retour en haut">Feel'ink<span>Tattoo</span></a>
+    <nav class="menu" id="menu" aria-label="Navigation principale">
+      <a href="#salon"><i>01</i>Le salon</a>
+      <a href="#stencil"><i>02</i>Atelier stencil</a>
+      <a href="#carte"><i>03</i>La carte</a>
+      <a href="#galerie"><i>04</i>Travaux</a>
+      <a href="#contact"><i>05</i>Contact</a>
+    </nav>
+    <button class="btn btn-plein entete-rdv" type="button" data-rdv>Rendez-vous</button>
+    <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="contenu">
+
+<!-- ============ HAUT DE PAGE ============ -->
+<section class="hero" id="accueil">
+  <!-- Grille d'informations brutes, lues dans data.js -->
+  <dl class="fiche" id="fiche">
+    <div><dt>Salon</dt><dd>Tatouage / Piercing<span id="depuis" hidden></span></dd></div>
+    <div><dt>Ville</dt><dd><span data-txt="cpVille">92350 Le Plessis-Robinson</span></dd></div>
+    <div><dt>Statut</dt><dd class="statut" id="statut" role="status"><span class="statut-point"></span><span class="statut-texte">Mar – sam</span></dd></div>
+    <div><dt>Avis</dt><dd><a id="hero-note" href="#avis" hidden></a></dd></div>
+  </dl>
+
+  <!-- Le titre : contour vide, qui se remplit d'encre au passage du curseur -->
+  <h1 class="titre" id="titre">
+    <span class="lecteur-seul">Feel'ink Tattoo, salon de tatouage et piercing au Plessis-Robinson</span>
+    <svg id="titre-svg" viewBox="0 0 1000 232" aria-hidden="true" focusable="false">
+      <defs><mask id="encre" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="232"><rect width="1000" height="232" fill="#000"/><g id="encre-taches" fill="#fff"></g></mask></defs>
+      <text class="titre-contour" x="500" y="204" text-anchor="middle" textLength="984" lengthAdjust="spacingAndGlyphs">FEEL'INK</text>
+      <text class="titre-plein" x="500" y="204" text-anchor="middle" textLength="984" lengthAdjust="spacingAndGlyphs" mask="url(#encre)">FEEL'INK</text>
+    </svg>
+  </h1>
+  <p class="titre-astuce" id="titre-astuce">Passez sur le titre : il s'encre.</p>
+
+  <div class="hero-grille">
+    <figure class="hero-photo">
+      <div class="cadre" id="photo-devanture"></div>
+      <figcaption><span>FIG. 01</span><span>La devanture, place François Spoerry</span></figcaption>
+    </figure>
+    <div class="hero-texte">
+      <p class="hero-phrase">Une idée dans la tête. <em>On la met sous la peau.</em></p>
+      <p class="hero-sous">Tatouage sur mesure et piercing au Cœur de Ville du Plessis-Robinson. Hygiène garantie, matériel stérile à usage unique.</p>
+      <div class="hero-actions">
+        <button class="btn btn-plein btn-grand" type="button" data-rdv>Parler de mon projet <span aria-hidden="true">→</span></button>
+        <a class="lien-action" data-tel hidden href="#contact">ou appeler le <span data-tel-numero></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BANDE DÉFILANTE ============ -->
+<div class="defile" aria-hidden="true">
+  <div class="defile-piste" id="defile-piste">
+    <span>Tatouage <b>✕</b> Piercing <b>✕</b> Projets personnalisés <b>✕</b> Hygiène garantie <b>✕</b> Usage unique <b>✕</b> Le Plessis-Robinson <b>✕</b>&nbsp;</span>
+    <span>Tatouage <b>✕</b> Piercing <b>✕</b> Projets personnalisés <b>✕</b> Hygiène garantie <b>✕</b> Usage unique <b>✕</b> Le Plessis-Robinson <b>✕</b>&nbsp;</span>
+  </div>
+</div>
+
+<!-- ============ LE SALON ============ -->
+<section class="section" id="salon">
+  <div class="entete-section revele">
+    <span class="indice">01</span><h2>Le salon</h2>
+    <p class="guide">Trois promesses sont peintes sur la vitrine. Les voici.</p>
+  </div>
+  <div class="salon-grille">
+    <figure class="salon-photo" id="photo-interieur" data-facultatif></figure>
+    <div class="salon-texte revele">
+      <p class="chapo">Une devanture gris ardoise, des lettres dorées, et trois promesses peintes dessus. On les a prises au mot.</p>
+      <p>Ici, on prend le temps de parler de votre projet avant de sortir les aiguilles. Tatouage d'un côté, piercing de l'autre : deux métiers, un seul niveau d'exigence.</p>
+    </div>
+  </div>
+  <ol class="engagements" id="engagements"></ol>
+</section>
+
+<!-- ============ INTERACTION : L'ATELIER STENCIL ============ -->
+<section class="section section-noire" id="stencil">
+  <div class="entete-section revele">
+    <span class="indice">02</span><h2>Atelier stencil</h2>
+    <p class="guide">Avant l'encre, il y a le stencil : le motif décalqué sur la peau, qu'on déplace jusqu'à ce qu'il tombe juste. Essayez en trois gestes.</p>
+  </div>
+  <div class="labo">
+    <div class="labo-scene">
+      <svg id="labo-svg" viewBox="0 0 400 260" role="application" aria-label="Avant-bras sur lequel déplacer le stencil. Utilisez les flèches du clavier." tabindex="0">
+        <defs><pattern id="labo-grille" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#FFFFFF" stroke-opacity=".08"/></pattern></defs>
+        <rect width="400" height="260" fill="url(#labo-grille)"/>
+        <path class="labo-bras" d="M-10 84C70 78 180 92 262 100C300 104 330 98 352 92C372 86 392 90 404 100V176C392 186 372 188 352 180C330 172 300 168 262 172C180 180 70 196-10 190Z"/>
+        <g id="labo-motif"><path id="labo-trace" pathLength="100" d=""/></g>
+      </svg>
+      <p class="labo-etat" id="labo-etat" aria-live="polite"></p>
+    </div>
+    <div class="labo-commandes">
+      <p class="etiquette" id="labo-l-motif"><b>1</b> Choisissez un motif <small>(exemples dessinés pour la démo)</small></p>
+      <div class="labo-motifs" id="labo-motifs" role="radiogroup" aria-labelledby="labo-l-motif"></div>
+      <p class="etiquette"><b>2</b> Placez-le : glissez-le sur le bras, puis réglez</p>
+      <label class="etiquette etiquette-fine" for="labo-taille">Taille</label>
+      <input class="glissiere" id="labo-taille" type="range" min="60" max="190" value="110">
+      <label class="etiquette etiquette-fine" for="labo-angle">Rotation</label>
+      <input class="glissiere" id="labo-angle" type="range" min="-180" max="180" value="-8">
+      <p class="etiquette"><b>3</b> Encrez</p>
+      <div class="labo-actions">
+        <button class="btn btn-plein" type="button" id="labo-encrer">Encrer</button>
+        <button class="lien-action lien-clair" type="button" id="labo-rdv">J'ai une vraie idée : en parler au salon</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LA CARTE ============ -->
+<section class="section" id="carte">
+  <div class="entete-section revele">
+    <span class="indice">03</span><h2>La carte</h2>
+    <p class="guide">Choisissez une rubrique. Chaque ligne a son lien « Rendez-vous ».</p>
+  </div>
+  <div class="onglets" id="onglets" role="tablist" aria-label="Catégories de prestations"></div>
+  <div class="carte" id="carte-liste" role="tabpanel" aria-live="polite"></div>
+  <p class="note-carte" id="note-carte"></p>
+</section>
+
+<!-- ============ GALERIE ============ -->
+<section class="section section-acier" id="galerie">
+  <div class="entete-section revele">
+    <span class="indice">04</span><h2>Travaux</h2>
+    <p class="guide" id="guide-galerie">Les photos sont en noir et blanc. Passez dessus : la couleur revient là où vous regardez.</p>
+    <div class="fleches">
+      <button type="button" class="fleche" id="gal-prec" aria-label="Photos précédentes">←</button>
+      <button type="button" class="fleche" id="gal-suiv" aria-label="Photos suivantes">→</button>
+    </div>
+  </div>
+  <div class="galerie" id="galerie-piste" tabindex="0" aria-label="Photos du salon et de ses tatouages, défilement horizontal"></div>
+</section>
+
+<!-- ============ AVIS ============ -->
+<section class="section" id="avis">
+  <div class="entete-section revele">
+    <span class="indice">05</span><h2>Avis</h2>
+    <p class="guide">Notes relevées le 29 novembre 2026. Chaque chiffre renvoie à sa source.</p>
+  </div>
+  <div class="avis-sources" id="avis-sources"></div>
+  <div class="avis-bas">
+    <blockquote class="avis-extrait revele" id="avis-extrait" hidden></blockquote>
+    <div class="avis-resume" id="avis-resume"></div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section section-acier" id="faq">
+  <div class="entete-section revele">
+    <span class="indice">06</span><h2>Questions</h2>
+    <p class="guide">Les six qu'on nous pose avant un premier tatouage.</p>
+  </div>
+  <div class="faq" id="faq-liste"></div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section" id="contact">
+  <div class="entete-section revele">
+    <span class="indice">07</span><h2>Venir</h2>
+    <p class="guide">Le plus simple : appeler, ou passer aux heures d'ouverture.</p>
+  </div>
+  <div class="contact-grille">
+    <div class="bloc-texte revele">
+      <p class="adresse"><span data-txt="adresse">8 place François Spoerry</span><br><span data-txt="cpVille">92350 Le Plessis-Robinson</span></p>
+      <table class="horaires" id="horaires" aria-label="Horaires d'ouverture"></table>
+      <p class="acces" id="acces" hidden></p>
+      <div class="contact-actions">
+        <a class="btn btn-plein" data-tel hidden href="#">Appeler</a>
+        <a class="btn btn-contour" id="lien-itineraire" href="#" target="_blank" rel="noopener">Itinéraire</a>
+        <a class="btn btn-contour" data-email hidden href="#">Écrire</a>
+        <a class="btn btn-contour" data-planity hidden href="#" target="_blank" rel="noopener">Piercing sur Planity</a>
+        <a class="btn btn-contour" data-instagram hidden href="#" target="_blank" rel="noopener">Instagram</a>
+        <a class="btn btn-contour" data-facebook hidden href="#" target="_blank" rel="noopener">Facebook</a>
+      </div>
+      <p class="coordonnees" id="coordonnees"></p>
+    </div>
+    <div class="plan revele" id="plan">
+      <div class="plan-secours">
+        <span class="plan-rue" aria-hidden="true">Place François Spoerry</span>
+        <span class="epingle" aria-hidden="true"></span>
+        <strong>Feel'ink</strong>
+        <span><span data-txt="adresse">8 place François Spoerry</span><br><span data-txt="cpVille">92350 Le Plessis-Robinson</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ PIED DE PAGE ============ -->
+<footer class="pied">
+  <p class="pied-geant" aria-hidden="true">FEEL'INK</p>
+  <div class="pied-grille">
+    <div>
+      <p>Salon de tatouage et piercing.<br><span data-txt="adresseComplete">8 place François Spoerry, 92350 Le Plessis-Robinson</span></p>
+    </div>
+    <nav aria-label="Liens du pied de page">
+      <a href="#salon">Le salon</a>
+      <a href="#stencil">Atelier stencil</a>
+      <a href="#carte">La carte</a>
+      <a href="#faq">Questions</a>
+      <a href="#contact">Venir</a>
+    </nav>
+    <div>
+      <button class="btn btn-plein" type="button" data-rdv>Rendez-vous</button>
+      <p><button class="lien-bouton" type="button" id="btn-mentions">Mentions légales</button></p>
+    </div>
+  </div>
+  <div class="pied-bas">
+    <span>© 2026 Feel'ink Tattoo</span>
+    <span>Maquette réalisée par Taricas Communication</span>
+  </div>
+</footer>
+
+<!-- Barre d'action mobile -->
+<div class="barre-mobile">
+  <a class="btn btn-contour" id="barre-secondaire" href="#contact">Itinéraire</a>
+  <button class="btn btn-plein" type="button" data-rdv>Rendez-vous</button>
+</div>
+
+<!-- ============ MODALE RENDEZ-VOUS ============ -->
+<dialog class="modale" id="modale-rdv" aria-labelledby="rdv-titre">
+  <form class="rdv" id="rdv-form" novalidate>
+    <div class="modale-tete">
+      <div>
+        <p class="surtitre" id="rdv-etape-label">Étape 1 sur 3</p>
+        <h2 id="rdv-titre">Votre projet</h2>
+      </div>
+      <button class="fermer" type="button" data-fermer aria-label="Fermer">×</button>
+    </div>
+    <div class="progression" role="progressbar" aria-label="Avancement" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" id="rdv-progression"><span></span></div>
+
+    <!-- Étape 1 : la prestation -->
+    <div class="etape" data-etape="1">
+      <div class="puces-defile" id="rdv-categories" role="group" aria-label="Pour qui"></div>
+      <div class="rdv-liste" id="rdv-prestations" role="radiogroup" aria-label="Prestation"></div>
+    </div>
+
+    <!-- Étape 2 : le jour et l'heure -->
+    <div class="etape" data-etape="2" hidden>
+      <p class="rdv-label" id="rdv-l-jour">Le jour</p>
+      <div class="jours" id="rdv-jours" role="radiogroup" aria-labelledby="rdv-l-jour"></div>
+      <p class="rdv-label" id="rdv-l-heure">L'heure</p>
+      <div class="creneaux" id="rdv-creneaux" role="radiogroup" aria-labelledby="rdv-l-heure"></div>
+    </div>
+
+    <!-- Étape 3 : les coordonnées -->
+    <div class="etape" data-etape="3" hidden>
+      <dl class="recap" id="rdv-recap"></dl>
+      <div class="champ">
+        <label for="rdv-prenom">Votre prénom</label>
+        <input id="rdv-prenom" name="prenom" type="text" autocomplete="given-name" required aria-describedby="err-prenom">
+        <p class="erreur" id="err-prenom" hidden>Indiquez votre prénom.</p>
+      </div>
+      <div class="champ">
+        <label for="rdv-idee">Votre idée en une phrase <span class="facultatif">(facultatif)</span></label>
+        <input id="rdv-idee" name="idee" type="text" maxlength="120" placeholder="Ex. une branche d'olivier, avant-bras, 10 cm">
+      </div>
+      <div class="champ">
+        <label for="rdv-tel">Votre téléphone</label>
+        <input id="rdv-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78" required aria-describedby="err-tel">
+        <p class="erreur" id="err-tel" hidden>Entrez un numéro français valide, par exemple 06 12 34 56 78.</p>
+      </div>
+    </div>
+
+    <!-- Confirmation -->
+    <div class="etape etape-ok" data-etape="4" hidden>
+      <div class="ok-tampon" aria-hidden="true">OK</div>
+      <h3 id="rdv-ok-titre">Votre demande est prête.</h3>
+      <p id="rdv-ok-texte"></p>
+      <a class="btn btn-plein btn-grand" id="rdv-appeler" href="#" target="_blank" rel="noopener">Appeler le salon</a>
+      <p class="rdv-numero" id="rdv-numero"></p>
+      <a class="btn btn-contour" id="rdv-mail" href="#" hidden>Envoyer le récap par e-mail</a>
+      <p class="petit">Rien n'est envoyé depuis cette page : le rendez-vous se confirme directement avec le salon.</p>
+    </div>
+
+    <div class="modale-pied" id="rdv-pied">
+      <button class="btn btn-contour" type="button" id="rdv-retour" hidden>Retour</button>
+      <p class="rdv-choix" id="rdv-choix" aria-live="polite"></p>
+      <button class="btn btn-plein" type="submit" id="rdv-suite" disabled>Continuer</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ============ MODALE MENTIONS LÉGALES ============ -->
+<dialog class="modale modale-petite" id="modale-mentions" aria-labelledby="mentions-titre">
+  <div class="modale-tete">
+    <h2 id="mentions-titre">Mentions légales</h2>
+    <button class="fermer" type="button" data-fermer aria-label="Fermer">×</button>
+  </div>
+  <!-- TODO: compléter avec les informations légales du salon (raison sociale SWEETY, SIRET, hébergeur, crédits photos) -->
+  <p>Ce site est une maquette de présentation. Les mentions légales complètes (éditeur, SIRET, hébergeur, politique de confidentialité, crédits photos) seront ajoutées à la mise en ligne.</p>
+  <p>Feel'ink Tattoo, <span data-txt="adresseComplete">8 place François Spoerry, 92350 Le Plessis-Robinson</span>.</p>
+  <div class="modale-actions"><button class="btn btn-plein" type="button" data-fermer>Fermer</button></div>
+</dialog>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

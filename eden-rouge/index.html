@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Eden Rouge, coiffeur à Sceaux</title>
+<meta name="description" content="Eden Rouge, salon de coiffure mixte à Sceaux : coupe, brushing, couleur et soins Kérastase, avec shampooing sous luminothérapie. 151 bis rue Houdan, 01 55 52 28 27.">
+<meta property="og:title" content="Coiffeur à Sceaux | Eden Rouge">
+<meta property="og:description" content="Coupe, couleur, soins Kérastase et shampooing sous luminothérapie. 151 bis rue Houdan, à Sceaux. Réservation en ligne.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta name="theme-color" content="#F6F5F2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div role="note" style="background:#111;color:#fff;font:500 14px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;padding:9px 16px;text-align:center">Maquette de démonstration réalisée par Taricas Communication. Ce n'est pas le site officiel de Eden Rouge.</div>
+
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<!-- ============ EN-TÊTE ============ -->
+<header class="entete" id="entete">
+  <div class="conteneur entete-ligne">
+    <a class="logo" href="#accueil" aria-label="Eden Rouge, retour en haut">Eden R<i>o</i>uge</a>
+    <nav class="menu" id="menu" aria-label="Navigation principale">
+      <a href="#salon">Le salon</a>
+      <a href="#rituel">Le rituel</a>
+      <a href="#longueur">Simulateur</a>
+      <a href="#carte">La carte</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="btn btn-plein entete-rdv" type="button" data-rdv>Réserver</button>
+    <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="contenu">
+
+<!-- ============ HAUT DE PAGE ============ -->
+<section class="hero" id="accueil">
+  <figure class="hero-photo">
+    <div class="hero-image" id="photo-devanture"></div>
+    <figcaption>151 bis rue Houdan, Sceaux</figcaption>
+  </figure>
+  <div class="conteneur hero-texte">
+    <p class="surtitre"><span>Coiffeur mixte · Sceaux</span><span id="depuis" hidden></span></p>
+    <h1>Ici, le shampooing est <em>le meilleur moment.</em></h1>
+    <p class="hero-sous">Un fauteuil massant, un arc de lumière douce, puis la coupe, la couleur ou le brushing que vous attendiez. Rue Houdan, du lundi au samedi.</p>
+    <div class="hero-actions">
+      <button class="btn btn-plein btn-grand" type="button" data-rdv>Réserver un moment</button>
+      <a class="btn btn-contour btn-grand" href="#carte">Voir la carte et les tarifs</a>
+    </div>
+    <div class="hero-bas">
+      <p class="statut" id="statut" role="status"><span class="statut-point"></span><span class="statut-texte">151 bis rue Houdan, Sceaux</span></p>
+      <a class="hero-note" id="hero-note" href="#avis" hidden></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BANDE DÉFILANTE ============ -->
+<div class="defile" aria-hidden="true">
+  <div class="defile-piste" id="defile-piste">
+    <span>Coupe <i></i> Brushing <i></i> Couleur <i></i> Mèches <i></i> Balayage <i></i> Soins Kérastase <i></i> Luminothérapie <i></i> Homme <i></i> Enfants <i></i>&nbsp;</span>
+    <span>Coupe <i></i> Brushing <i></i> Couleur <i></i> Mèches <i></i> Balayage <i></i> Soins Kérastase <i></i> Luminothérapie <i></i> Homme <i></i> Enfants <i></i>&nbsp;</span>
+  </div>
+</div>
+
+<!-- ============ LE SALON ============ -->
+<section class="section" id="salon">
+  <div class="conteneur deux-colonnes">
+    <figure class="miroir revele" id="photo-salon"></figure>
+    <div class="bloc-texte revele">
+      <p class="surtitre">Le salon</p>
+      <h2>Un salon clair, calme, où l'on prend soin de vous.</h2>
+      <p>Eden Rouge est un salon mixte de la rue Houdan. On y vient pour une coupe ou une couleur, on en repart détendu : l'équipe prend le temps d'écouter avant de sortir les ciseaux.</p>
+      <ul class="engagements">
+        <li><span class="num">01</span><div><strong>Le bac sous la lumière</strong><span>Fauteuil massant et luminothérapie à chaque shampooing.</span></div></li>
+        <li><span class="num">02</span><div><strong>Des produits de salon</strong><span>L'Oréal Professionnel et Kérastase, au bac comme en boutique.</span></div></li>
+        <li><span class="num">03</span><div><strong>Votre coiffeur, votre horaire</strong><span>Réservation en ligne à toute heure, avec la personne de votre choix.</span></div></li>
+      </ul>
+    </div>
+  </div>
+  <div class="conteneur equipe" id="equipe" hidden>
+    <p class="surtitre">L'équipe</p>
+    <ul class="equipe-liste" id="equipe-liste"></ul>
+  </div>
+</section>
+
+<!-- ============ INTERACTION 1 : LE RITUEL DU BAC ============ -->
+<section class="rituel" id="rituel">
+  <div class="rituel-lueur" aria-hidden="true"></div>
+  <div class="conteneur rituel-grille">
+    <div class="bloc-texte">
+      <p class="surtitre surtitre-clair">Le rituel du bac</p>
+      <h2>Trente secondes sous l'arc de lumière.</h2>
+      <p>Au salon, chaque bac a son arc de luminothérapie. Essayez ici : lancez la lumière, calez votre souffle sur l'arc, et laissez tomber les épaules.</p>
+      <div class="rituel-actions">
+        <button class="btn btn-lumiere" type="button" id="rituel-go" aria-pressed="false">Allumer la lumière</button>
+        <p class="rituel-consigne" id="rituel-consigne" aria-live="polite">Prêt quand vous l'êtes.</p>
+      </div>
+      <figure class="rituel-photo" id="photo-bacs" data-facultatif></figure>
+    </div>
+    <div class="arc-scene" id="arc-scene" aria-hidden="true">
+      <svg viewBox="0 0 320 360">
+        <defs>
+          <radialGradient id="arc-halo" cx="50%" cy="46%" r="55%"><stop offset="0" stop-color="#CDBBFF" stop-opacity=".75"/><stop offset="1" stop-color="#CDBBFF" stop-opacity="0"/></radialGradient>
+          <linearGradient id="arc-tube" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3ECFF"/><stop offset="1" stop-color="#A98BFF"/></linearGradient>
+        </defs>
+        <ellipse class="arc-halo" cx="160" cy="170" rx="160" ry="170" fill="url(#arc-halo)"/>
+        <path class="arc-tube" d="M52 330V168a108 108 0 0 1 216 0v162" fill="none" stroke="url(#arc-tube)" stroke-width="26" stroke-linecap="round"/>
+        <path class="arc-interieur" d="M82 330V170a78 78 0 0 1 156 0v160" fill="none" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="2"/>
+        <circle class="arc-souffle" cx="160" cy="212" r="34"/>
+        <text class="arc-decompte" id="arc-decompte" x="160" y="222" text-anchor="middle"></text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INTERACTION 2 : QUELLE LONGUEUR ? ============ -->
+<section class="section" id="longueur">
+  <div class="conteneur">
+    <div class="tete-section revele">
+      <p class="surtitre">Le simulateur</p>
+      <h2>Quelle longueur, quel tarif ?</h2>
+      <p class="tete-sous">Faites glisser pour allonger ou raccourcir les cheveux. Le tarif du salon suit.</p>
+    </div>
+    <div class="simu">
+      <div class="simu-visuel">
+        <svg id="simu-svg" viewBox="-56 0 352 300" role="img" aria-label="Silhouette vue de dos dont les cheveux s'allongent">
+          <path class="simu-corps" d="M36 300c0-52 34-74 84-74s84 22 84 74Z"/>
+          <rect class="simu-cou" x="104" y="150" width="32" height="84" rx="14"/>
+          <path class="simu-cheveux" id="simu-cheveux" d=""/>
+          <g class="simu-reperes" aria-hidden="true">
+            <line x1="-48" x2="288" y1="168" y2="168"/><text x="-48" y="162">base du cou</text>
+            <line x1="-48" x2="288" y1="226" y2="226"/><text x="-48" y="220">épaules</text>
+          </g>
+        </svg>
+      </div>
+      <div class="simu-panneau">
+        <label class="simu-label" for="simu-curseur">Longueur : <output id="simu-nom" for="simu-curseur"></output></label>
+        <input class="glissiere" id="simu-curseur" type="range" min="0" max="100" value="38" step="1" aria-describedby="simu-definition">
+        <div class="simu-graduations" aria-hidden="true"><span>Courts</span><span>Mi-longs</span><span>Longs</span></div>
+        <p class="simu-definition" id="simu-definition"></p>
+        <ul class="simu-prix" id="simu-prix" aria-live="polite"></ul>
+        <button class="btn btn-plein" type="button" id="simu-rdv">Réserver pour cette longueur</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INTERACTION 3 : LE COUP DE BRUSHING ============ -->
+<section class="meches" id="meches">
+  <div class="conteneur meches-tete">
+    <p class="surtitre">Le coup de brushing</p>
+    <p class="meches-phrase" id="meches-phrase">Passez la main dans les cheveux : ils se lissent.</p>
+  </div>
+  <canvas class="meches-toile" id="meches-toile" aria-hidden="true"></canvas>
+</section>
+
+<!-- ============ LA CARTE ============ -->
+<section class="section section-greige" id="carte">
+  <div class="conteneur">
+    <div class="tete-section revele">
+      <p class="surtitre">La carte</p>
+      <h2>Prestations et tarifs</h2>
+    </div>
+    <div class="onglets" id="onglets" role="tablist" aria-label="Catégories de prestations"></div>
+    <div class="carte" id="carte-liste" role="tabpanel" aria-live="polite"></div>
+    <p class="note-carte" id="note-carte"></p>
+    <p class="note-carte"><a class="lien" data-planity hidden href="#" target="_blank" rel="noopener">Couleur, mèches, balayage : toute la carte sur Planity →</a></p>
+  </div>
+</section>
+
+<!-- ============ GALERIE ============ -->
+<section class="section" id="galerie">
+  <div class="conteneur">
+    <div class="tete-section tete-ligne revele">
+      <div>
+        <p class="surtitre">La visite</p>
+        <h2>Entrez, on vous fait faire le tour.</h2>
+      </div>
+      <div class="fleches">
+        <button type="button" class="fleche" id="gal-prec" aria-label="Photos précédentes">←</button>
+        <button type="button" class="fleche" id="gal-suiv" aria-label="Photos suivantes">→</button>
+      </div>
+    </div>
+  </div>
+  <div class="galerie" id="galerie-piste" tabindex="0" aria-label="Photos du salon, défilement horizontal"></div>
+</section>
+
+<!-- ============ AVIS ============ -->
+<section class="section section-greige" id="avis">
+  <div class="conteneur">
+    <div class="tete-section revele">
+      <p class="surtitre">Les avis</p>
+      <h2 id="avis-titre">Ce que disent les clients</h2>
+    </div>
+    <div class="avis-grille">
+      <div class="avis-notes revele" id="avis-notes"></div>
+      <div class="avis-resume" id="avis-resume"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq">
+  <div class="conteneur faq-grille">
+    <div class="tete-section revele">
+      <p class="surtitre">Questions fréquentes</p>
+      <h2>Bon à savoir</h2>
+    </div>
+    <div class="faq" id="faq-liste"></div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section section-greige" id="contact">
+  <div class="conteneur deux-colonnes contact-grille">
+    <div class="bloc-texte revele">
+      <p class="surtitre">Nous trouver</p>
+      <h2><span data-txt="adresse">151 bis rue Houdan</span>, <span data-txt="ville">Sceaux</span></h2>
+      <table class="horaires" id="horaires" aria-label="Horaires d'ouverture"></table>
+      <p class="acces" id="acces" hidden></p>
+      <div class="contact-actions">
+        <a class="btn btn-plein" data-tel hidden href="#">Appeler</a>
+        <a class="btn btn-contour" id="lien-itineraire" href="#" target="_blank" rel="noopener">Itinéraire</a>
+        <a class="btn btn-contour" data-planity hidden href="#" target="_blank" rel="noopener">Planity</a>
+        <a class="btn btn-contour" data-email hidden href="#">Écrire</a>
+        <a class="btn btn-contour" data-instagram hidden href="#" target="_blank" rel="noopener">Instagram</a>
+        <a class="btn btn-contour" data-facebook hidden href="#" target="_blank" rel="noopener">Facebook</a>
+      </div>
+      <p class="coordonnees" id="coordonnees"></p>
+    </div>
+    <div class="plan revele" id="plan">
+      <div class="plan-secours">
+        <span class="plan-rue" aria-hidden="true">Rue Houdan</span>
+        <span class="epingle" aria-hidden="true"></span>
+        <strong>Eden R<i>o</i>uge</strong>
+        <span><span data-txt="adresse">151 bis rue Houdan</span><br><span data-txt="cpVille">92330 Sceaux</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ PIED DE PAGE ============ -->
+<footer class="pied">
+  <div class="conteneur pied-grille">
+    <div>
+      <p class="pied-nom">Eden R<i>o</i>uge</p>
+      <p>Salon de coiffure mixte à Sceaux.<br><span data-txt="adresseComplete">151 bis rue Houdan, 92330 Sceaux</span></p>
+    </div>
+    <nav aria-label="Liens du pied de page">
+      <a href="#salon">Le salon</a>
+      <a href="#rituel">Le rituel du bac</a>
+      <a href="#carte">La carte et les tarifs</a>
+      <a href="#faq">Questions fréquentes</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div>
+      <button class="btn btn-clair" type="button" data-rdv>Réserver</button>
+      <p><button class="lien-bouton" type="button" id="btn-mentions">Mentions légales</button></p>
+    </div>
+  </div>
+  <div class="conteneur pied-bas">
+    <span>© 2026 Eden Rouge coiffure</span>
+    <span>Maquette réalisée par Taricas Communication</span>
+  </div>
+</footer>
+
+<!-- Barre d'action mobile -->
+<div class="barre-mobile">
+  <a class="btn btn-contour" id="barre-secondaire" href="#contact">Itinéraire</a>
+  <button class="btn btn-plein" type="button" data-rdv>Réserver</button>
+</div>
+
+<!-- ============ MODALE RENDEZ-VOUS ============ -->
+<dialog class="modale" id="modale-rdv" aria-labelledby="rdv-titre">
+  <form class="rdv" id="rdv-form" novalidate>
+    <div class="modale-tete">
+      <div>
+        <p class="surtitre" id="rdv-etape-label">Étape 1 sur 3</p>
+        <h2 id="rdv-titre">Que souhaitez-vous ?</h2>
+      </div>
+      <button class="fermer" type="button" data-fermer aria-label="Fermer">×</button>
+    </div>
+    <div class="progression" role="progressbar" aria-label="Avancement" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" id="rdv-progression"><span></span></div>
+
+    <!-- Étape 1 : la prestation -->
+    <div class="etape" data-etape="1">
+      <div class="puces-defile" id="rdv-categories" role="group" aria-label="Pour qui"></div>
+      <div class="rdv-liste" id="rdv-prestations" role="radiogroup" aria-label="Prestation"></div>
+    </div>
+
+    <!-- Étape 2 : le jour et l'heure -->
+    <div class="etape" data-etape="2" hidden>
+      <p class="rdv-label" id="rdv-l-jour">Le jour</p>
+      <div class="jours" id="rdv-jours" role="radiogroup" aria-labelledby="rdv-l-jour"></div>
+      <p class="rdv-label" id="rdv-l-heure">L'heure</p>
+      <div class="creneaux" id="rdv-creneaux" role="radiogroup" aria-labelledby="rdv-l-heure"></div>
+    </div>
+
+    <!-- Étape 3 : les coordonnées -->
+    <div class="etape" data-etape="3" hidden>
+      <dl class="recap" id="rdv-recap"></dl>
+      <div class="champ">
+        <label for="rdv-prenom">Votre prénom</label>
+        <input id="rdv-prenom" name="prenom" type="text" autocomplete="given-name" required aria-describedby="err-prenom">
+        <p class="erreur" id="err-prenom" hidden>Indiquez votre prénom.</p>
+      </div>
+      <div class="champ">
+        <label for="rdv-tel">Votre téléphone</label>
+        <input id="rdv-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78" required aria-describedby="err-tel">
+        <p class="erreur" id="err-tel" hidden>Entrez un numéro français valide, par exemple 06 12 34 56 78.</p>
+      </div>
+    </div>
+
+    <!-- Confirmation -->
+    <div class="etape etape-ok" data-etape="4" hidden>
+      <div class="ok-arc" aria-hidden="true">
+        <svg viewBox="0 0 120 96"><path class="ok-halo" d="M14 92V56a46 46 0 0 1 92 0v36"/><path class="ok-coche" d="M42 60l13 13 24-27"/></svg>
+      </div>
+      <h3 id="rdv-ok-titre">Votre demande est prête.</h3>
+      <p id="rdv-ok-texte"></p>
+      <a class="btn btn-plein btn-grand" id="rdv-appeler" href="#" target="_blank" rel="noopener">Finaliser sur Planity</a>
+      <p class="rdv-numero" id="rdv-numero"></p>
+      <p class="petit">Le rendez-vous se confirme sur Planity, la plateforme de réservation du salon, ou par téléphone. Rien n'est envoyé depuis cette page.</p>
+    </div>
+
+    <div class="modale-pied" id="rdv-pied">
+      <button class="btn btn-contour" type="button" id="rdv-retour" hidden>Retour</button>
+      <p class="rdv-choix" id="rdv-choix" aria-live="polite"></p>
+      <button class="btn btn-plein" type="submit" id="rdv-suite" disabled>Continuer</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ============ MODALE MENTIONS LÉGALES ============ -->
+<dialog class="modale modale-petite" id="modale-mentions" aria-labelledby="mentions-titre">
+  <div class="modale-tete">
+    <h2 id="mentions-titre">Mentions légales</h2>
+    <button class="fermer" type="button" data-fermer aria-label="Fermer">×</button>
+  </div>
+  <!-- TODO: compléter avec les informations légales du salon (raison sociale SB SCEAUX, SIRET, hébergeur, crédits photos) -->
+  <p>Ce site est une maquette de présentation. Les mentions légales complètes (éditeur, SIRET, hébergeur, politique de confidentialité, crédits photos) seront ajoutées à la mise en ligne.</p>
+  <p>Eden Rouge coiffure, <span data-txt="adresseComplete">151 bis rue Houdan, 92330 Sceaux</span>.</p>
+  <div class="modale-actions"><button class="btn btn-plein" type="button" data-fermer>Fermer</button></div>
+</dialog>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
