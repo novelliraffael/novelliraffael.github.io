@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Taricas Communication</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan : un menu en bulles sur fond bleu Majorelle (texte à gauche, orbite à droite),
+   des fiches claires plein écran qui montent du bas. Un seul univers visuel, pas de thème sombre/clair. */
+:root{
+  color-scheme: light;
+  --hub:#2440D0;        /* bleu Majorelle, fond du menu */
+  --hub-deep:#1730B0;   /* bleu Majorelle profond */
+  --paper:#F5F6F1;      /* papier des fiches */
+  --ink:#141B3D;        /* texte */
+  --muted:#565E7A;      /* texte secondaire */
+  --line:#D6D9E4;       /* filets */
+  --brand:#FFD21F;      /* jaune citron */
+  --acc:#FFD21F;        /* accent du métier affiché */
+  --acc-soft:#FFF2B8;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --body:"Figtree","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--hub-deep);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.45;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:6px}
+svg{display:block}
+
+/* ---------- Menu en bulles ---------- */
+.hub{height:100%;display:grid;grid-template-columns:minmax(280px,5fr) 7fr;gap:8px;
+  background:radial-gradient(120% 90% at 78% 50%, #3B5BEF 0%, var(--hub) 45%, var(--hub-deep) 100%);color:#fff;padding:20px 24px}
+.hub-text{display:flex;flex-direction:column;gap:18px;justify-content:center;padding:8px 8px 8px 16px;min-width:0}
+.wordmark{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:-.01em}
+.wordmark i{width:14px;height:14px;border-radius:50%;background:var(--brand);display:block}
+.hub h1{font-family:var(--display);font-weight:700;font-size:clamp(30px,4.2vw,56px);line-height:1.02;letter-spacing:-.025em;margin:0;text-wrap:balance}
+.hub p{margin:0;max-width:34ch;color:#E1E6FF;font-size:18px}
+.hub-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap}
+.pill.solid{background:var(--brand);color:#141B3D}
+.pill.ghost{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45);color:#fff}
+.pill.ghost:hover{box-shadow:inset 0 0 0 1.5px #fff}
+.pill svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.stage{min-width:0;min-height:0;display:grid;place-items:center;container-type:size;padding:12px 12px 34px}
+.orbit{position:relative;width:min(86vw,62vh);aspect-ratio:1}
+@supports (width:1cqw){.orbit{width:min(84cqw,80cqh)}}
+.orbit svg.links{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.orbit svg.links line{stroke:rgba(255,255,255,.28);stroke-width:.35}
+.orbit svg.links circle{fill:none;stroke:rgba(255,255,255,.14);stroke-width:.3;stroke-dasharray:.6 1.4}
+.core{position:absolute;left:50%;top:50%;width:34%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:#fff;color:var(--ink);display:grid;place-items:center;text-align:center;padding:8%;
+  box-shadow:0 0 0 10px rgba(255,255,255,.12),0 0 0 22px rgba(255,255,255,.06),0 24px 60px rgba(0,0,0,.35)}
+.core b{font-family:var(--display);font-weight:700;font-size:clamp(15px,3.6cqw,26px);line-height:1.05;letter-spacing:-.02em;display:block}
+.core span{display:block;font-size:clamp(11px,2cqw,14px);color:var(--muted);margin-top:4px}
+.core::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:3px solid var(--acc);border-right-color:transparent;border-bottom-color:transparent;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.node{position:absolute;width:19%;aspect-ratio:1;transform:translate(-50%,-50%);display:block}
+.node .disc{width:100%;height:100%;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--nacc,var(--acc));
+  box-shadow:0 0 0 6px rgba(255,255,255,.13),0 12px 30px rgba(0,0,0,.3);transition:transform .18s ease, box-shadow .18s ease}
+.node .disc svg{width:46%;height:46%;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.node:hover .disc,.node:focus-visible .disc{transform:scale(1.07);box-shadow:0 0 0 9px rgba(255,255,255,.2),0 14px 34px rgba(0,0,0,.35)}
+.node:active .disc{transform:scale(.96)}
+.node .lab{position:absolute;left:50%;top:calc(100% + 10px);transform:translateX(-50%);width:max-content;max-width:170%;text-align:center;
+  color:#fff;font-weight:600;font-size:clamp(13px,2.5cqw,17px);line-height:1.15}
+.node.up .lab{top:auto;bottom:calc(100% + 10px)}
+.pop .node,.pop .core{animation:pop .42s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:calc(var(--i,0) * 45ms)}
+@keyframes pop{from{opacity:0;left:50%;top:50%;scale:.4}}
+.pop .core{animation-name:popcore}
+@keyframes popcore{from{scale:.8;opacity:.4}}
+
+/* ---------- Fiches ---------- */
+.sheet{position:fixed;inset:0;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;
+  transform:translateY(102%);transition:transform .42s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+.sheet.open{transform:none;visibility:visible}
+.sheet-bar{display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--paper)}
+.crumb{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:700;font-size:18px;white-space:nowrap}
+.crumb i{width:12px;height:12px;border-radius:50%;background:var(--acc);display:block}
+.tabs{display:flex;gap:4px;overflow-x:auto;flex:1;min-width:0;padding:2px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{display:inline-flex;align-items:center;text-decoration:none;min-height:44px;padding:0 16px;border-radius:999px;font-weight:600;font-size:15px;color:var(--muted);white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab[aria-current="true"]{background:var(--ink);color:var(--paper)}
+.close{width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;flex:none}
+.close svg{width:20px;height:20px;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round}
+.sheet-body{flex:1;overflow-y:auto;padding:clamp(20px,3.5vw,44px) clamp(16px,4vw,56px) 28px}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(20px,3vw,34px)}
+.sheet h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,4vw,50px);line-height:1.04;letter-spacing:-.025em;margin:0;max-width:24ch;text-wrap:balance}
+.cols{display:grid;grid-template-columns:7fr 5fr;gap:clamp(24px,4vw,56px);align-items:start}
+.hero{display:flex;flex-wrap:wrap;align-items:flex-end;gap:20px 36px}
+.big{font-family:var(--display);font-weight:800;font-size:clamp(96px,17vw,210px);line-height:.82;letter-spacing:-.05em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big small{font-size:.42em;font-weight:700;letter-spacing:-.02em;margin-left:.06em}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;width:clamp(130px,16vw,180px);flex:none;padding-bottom:6px}
+.dots span{aspect-ratio:1;border-radius:50%;background:var(--line);transition:background-color .25s ease;transition-delay:calc(var(--k) * 7ms)}
+.dots.on span.f{background:var(--acc)}
+.bars{display:flex;align-items:flex-end;gap:44px;height:150px;margin:0 22px 30px 8px}
+.bars div{width:54px;border-radius:4px 4px 0 0;background:var(--line);position:relative}
+.bars div.f{background:var(--acc)}
+.bars div em{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);font-style:normal;font-size:15px;font-weight:600;color:var(--muted);white-space:nowrap}
+.cap{font-size:clamp(19px,2.1vw,25px);line-height:1.25;font-weight:500;max-width:26ch;margin:14px 0 0}
+.src{font-size:14px;color:var(--muted);margin-top:8px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.src a{text-decoration:underline;text-underline-offset:3px}
+.tag{font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--muted);color:var(--muted)}
+.side{display:flex;flex-direction:column}
+.sup{padding:18px 0;border-top:1px solid var(--line)}
+.sup:first-child{border-top:2px solid var(--ink)}
+.sup .n{font-family:var(--display);font-weight:700;font-size:clamp(40px,4.6vw,58px);line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.sup .n small{font-size:.5em;margin-left:.06em}
+.sup p{margin:6px 0 0;font-size:17px;max-width:34ch}
+.sup blockquote.supsay{margin-top:14px;padding-left:14px;border-left:4px solid var(--acc);font-size:26px}
+.sup blockquote{margin:0;font-family:var(--display);font-weight:600;font-size:24px;line-height:1.15;letter-spacing:-.01em}
+.gain{background:var(--acc-soft);border-radius:18px;padding:clamp(18px,2.4vw,28px)}
+.gain h3{margin:0 0 12px;font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:-.01em}
+.gain ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:14px 28px}
+.gain li{padding-top:12px;border-top:2px solid var(--ink);font-size:17px;font-weight:500}
+.foot{font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;display:grid;gap:6px}
+.foot a{text-decoration:underline;text-underline-offset:3px}
+.foot sup,.src sup{font-weight:700;color:var(--ink)}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;font-weight:600;background:var(--ink);color:var(--paper);text-decoration:none}
+.btn.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Calculateur */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:start}
+.field{padding:18px 0;border-top:1px solid var(--line)}
+.field:first-child{border-top:2px solid var(--ink)}
+.field label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:600;font-size:18px}
+.field output{font-family:var(--display);font-weight:700;font-size:34px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.field small{display:block;color:var(--muted);font-size:14px;margin-top:6px}
+input[type=range]{width:100%;height:44px;margin:6px 0 0;accent-color:var(--ink)}
+.result{background:var(--ink);color:var(--paper);border-radius:22px;padding:clamp(20px,3vw,34px)}
+.result .big{font-size:clamp(88px,13vw,170px)}
+.result p{margin:14px 0 0;font-size:19px;max-width:32ch}
+.result .people{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.result .people i{width:16px;height:16px;border-radius:50%;background:var(--acc);display:block}
+.result .note{font-size:14px;color:#C3C8E0;margin-top:14px}
+
+/* Diagnostic */
+.quiz{display:grid;grid-template-columns:7fr 5fr;gap:clamp(24px,4vw,56px);align-items:start}
+.q{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.q:first-child{border-top:2px solid var(--ink)}
+.q p{margin:0;font-size:18px;font-weight:500;max-width:36ch}
+.yn{display:flex;gap:6px;flex:none}
+.yn button{min-width:64px;min-height:46px;border-radius:999px;font-weight:600;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.yn button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.verdict{background:var(--acc-soft);border-radius:22px;padding:clamp(20px,3vw,30px);position:sticky;top:0}
+.verdict .score{font-family:var(--display);font-weight:800;font-size:84px;line-height:.9;letter-spacing:-.04em}
+.verdict .score small{font-size:.34em;font-weight:700;color:var(--muted);letter-spacing:0;margin-left:.3em}
+.verdict p{margin:12px 0 0;font-size:18px}
+.verdict ul{margin:14px 0 0;padding-left:20px;font-size:16px;display:grid;gap:6px}
+
+/* Offre et sources */
+.offer{display:grid;grid-template-columns:7fr 5fr;gap:clamp(24px,4vw,56px);align-items:start}
+.price{font-family:var(--display);font-weight:800;font-size:clamp(88px,13vw,170px);line-height:.85;letter-spacing:-.05em}
+.price small{font-size:.4em;font-weight:700}
+.was{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:14px}
+.was s{font-family:var(--display);font-weight:700;font-size:clamp(30px,4vw,44px);color:var(--muted);text-decoration-thickness:3px}
+.disc{background:var(--brand);color:var(--ink);font-weight:700;font-size:16px;padding:6px 14px;border-radius:999px}
+.list{margin:0;padding:0;list-style:none}
+.list li{padding:13px 0;border-top:1px solid var(--line);font-size:18px;font-weight:500}
+.list li:first-child{border-top:2px solid var(--ink)}
+.steps{counter-reset:s;margin:0;padding:0;list-style:none;display:grid;gap:0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;padding:13px 0;border-top:1px solid var(--line);font-size:18px;font-weight:500}
+.steps li:first-child{border-top:2px solid var(--ink)}
+.steps li b{display:block;font-weight:700}.steps li span{display:block;font-size:16px;font-weight:400;color:var(--muted);margin-top:2px}
+.steps li::before{content:counter(s);font-family:var(--display);font-weight:800;font-size:28px;line-height:1}
+.promise{background:var(--ink);color:var(--paper);border-radius:22px;padding:clamp(20px,3vw,30px)}
+.promise b{font-family:var(--display);font-size:clamp(26px,3vw,36px);line-height:1.05;letter-spacing:-.02em;display:block;text-wrap:balance}
+.promise p{margin:12px 0 0;color:#CDD2EA}
+.contact{margin-top:18px;display:grid;gap:4px;font-size:18px}
+.contact a{font-weight:600;text-underline-offset:3px}
+.h3{font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:-.01em;margin:0 0 10px}
+.srcgroup{display:grid;gap:0}
+.srcrow{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 28px;padding:14px 0;border-top:1px solid var(--line)}
+.srcrow:first-child{border-top:2px solid var(--ink)}
+.srcrow b{font-weight:600}
+.srcrow p{margin:0;color:var(--muted);font-size:15.5px}
+.srcrow a{font-size:15px;text-underline-offset:3px}
+.lede{font-size:19px;max-width:60ch;margin:0}
+.say{font-family:var(--display);font-weight:800;font-size:clamp(34px,5vw,64px);line-height:1.02;letter-spacing:-.03em;margin:0;max-width:16ch;padding-left:20px;border-left:8px solid var(--acc);text-wrap:balance}
+.punch{font-family:var(--display);font-weight:600;font-size:clamp(20px,2.4vw,28px);line-height:1.2;letter-spacing:-.01em;margin:calc(-1 * clamp(8px,1.6vw,18px)) 0 0;max-width:30ch;padding-left:14px;border-left:4px solid var(--acc)}
+.part{display:grid;gap:16px;padding-top:clamp(18px,2.6vw,28px);border-top:1px solid var(--line)}
+.part-title{font-family:var(--display);font-weight:700;font-size:clamp(23px,2.8vw,32px);line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+
+@media (max-width:900px){
+  body{overflow:auto}
+  .hub{grid-template-columns:1fr;grid-template-rows:auto minmax(380px,1fr);height:auto;min-height:100%;padding:18px 16px}
+  .hub-text{padding:6px 4px;gap:12px}
+  .hub p{font-size:16px}
+  .orbit{width:min(78vw,430px)}
+  .stage{padding:44px 8px 60px;container-type:normal}
+  .core b{font-size:clamp(14px,4vw,20px)} .core span{font-size:11px}
+  .node .lab{font-size:13px}
+  .cols,.calc,.quiz,.offer{grid-template-columns:1fr}
+  .gain ul{grid-template-columns:1fr}
+  .srcrow{grid-template-columns:1fr}
+  .verdict{position:static}
+  .sheet-bar{padding:10px 12px;gap:8px}
+  .crumb span{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<main class="hub" id="hub">
+  <section class="hub-text">
+    <div class="wordmark"><i></i>Taricas Communication</div>
+    <h1 id="hubTitle"></h1>
+    <p id="hubLede"></p>
+    <div class="hub-actions" id="hubActions"></div>
+  </section>
+  <section class="stage" aria-label="Menu">
+    <div class="orbit" id="orbit"></div>
+  </section>
+</main>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet-bar">
+    <div class="crumb"><i></i><span id="crumb"></span></div>
+    <nav class="tabs" id="tabs" aria-label="Sujets"></nav>
+    <button class="close" id="close" aria-label="Fermer la fiche"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="sheet-body" id="sheetBody"></div>
+</div>
+
+<script>
+/* ============ Sources : chaque chiffre de l'outil pointe vers l'une d'elles ============ */
+const SRC = {
+  ifop26:{short:"Ifop pour Guest Suite, 2026",
+    full:"Ifop pour Guest Suite, « Avis clients et IA », étude n° 716185, janvier 2026",
+    detail:"1 003 Français de 18 ans et plus, questionnaire en ligne, méthode des quotas. Étude commandée par Guest Suite, éditeur d'un logiciel de gestion des avis.",
+    url:"https://www.cbnews.fr/etudes/parole-inconnu-pese-plus-que-celle-marque",
+    url2:"https://www.guest-suite.com/hubfs/2024_GUEST_SUITE/Contenus%20(PDF,%20vid%C3%A9os,%20replay,%20etc)/Contenus%20Pr%C3%A9miums/IFOP%202026%20-%20Guest%20Suite.pdf"},
+  francenum26:{short:"Baromètre France Num, 2026",
+    full:"Baromètre France Num 2026, Direction générale des Entreprises (ministère de l'Économie)",
+    detail:"9 655 TPE et PME interrogées du 23 mars au 18 avril 2026. Tous secteurs d'activité.",
+    url:"https://www.entreprises.gouv.fr/espace-presse/barometre-france-num-2026-quatre-tpe-pme-sur-dix-utilisent-desormais-lintelligence",
+    url2:"https://entreprendre.service-public.gouv.fr/actualites/A19079"},
+  franchise26:{short:"Enquête Banque Populaire, FFF et Kantar, 2026",
+    full:"22e Enquête annuelle de la Franchise, Banque Populaire, Fédération Française de la Franchise et Kantar, 2026",
+    detail:"Volet consommateurs de l'enquête annuelle, chapitre 4 sur les usages numériques des Français.",
+    url:"https://www.franchise-fff.com/wp-content/uploads/2026/05/Mini-synthese-4-BP-IA-au-coeur-de-la-transformation-digitale.pdf"},
+  ipsosmichelin25:{short:"Ipsos pour le Guide Michelin, 2025",
+    full:"Ipsos pour le Guide Michelin, « Les Français et la gastronomie », mars 2025",
+    detail:"1 000 personnes représentatives de la population française de 18 à 75 ans, en ligne, du 21 au 24 mars 2025.",
+    url:"https://www.ipsos.com/fr-fr/boeuf-bourguignon-cassoulet-et-blanquette-de-veau-les-3-plats-ambassadeurs-de-la-france"},
+  ipsosamex24:{short:"Ipsos pour American Express, 2024",
+    full:"Ipsos pour American Express, Observatoire Lifestyle Trends, « Les nouvelles attentes des Français en matière de restauration », juin 2024",
+    detail:"1 000 personnes, échantillon national représentatif des Français de 18 ans et plus, du 3 au 10 mai 2024.",
+    url:"https://www.ipsos.com/fr-fr/les-nouvelles-attentes-des-francais-en-matiere-de-restauration"},
+  lightspeed24:{short:"Enquête Lightspeed, 2024",
+    full:"Enquête Lightspeed auprès des clients de restaurants, publiée en juin 2024",
+    detail:"Plus de 1 000 Français ayant fréquenté un restaurant dans les six derniers mois. Lightspeed édite des logiciels de caisse pour restaurants.",
+    url:"https://www.lightspeedhq.com/fr/blog/sondage-clients-restauration/"},
+  lightspeed25:{short:"Étude Lightspeed, 2025",
+    full:"Étude Lightspeed sur la digitalisation de l'expérience au restaurant, octobre 2025",
+    detail:"Plus de 1 000 consommateurs français. Lightspeed édite des logiciels de caisse pour restaurants.",
+    url:"https://www.tendancehotellerie.fr/articles-breves/communique-de-presse/25243-article/les-consommateurs-francais-plebiscitent-la-digitalisation-de-l-experience-au-restaurant-selon-une-etude-lightspeed"},
+  opcocoif23:{short:"Kyu pour l'OPCO EP, 2023",
+    full:"Kyu pour l'OPCO EP, « Évolution des attentes et pratiques des clients des salons de coiffure », rapport de janvier 2024",
+    detail:"Enquête en ligne auprès de 1 507 Français (juillet 2023) et de 838 coiffeurs (juillet à septembre 2023). Étude de la branche professionnelle de la coiffure.",
+    url:"https://www.opcoep.fr/ressources/centre-ressources/branches/coiffure/evolution-attentes-clients-impacts-metiers-competences-coiffure-2023-opcoep.pdf"},
+  planity:{short:"Planity, données de la plateforme",
+    full:"Planity, chiffres affichés sur planity.com, consultés le 3 décembre 2026",
+    detail:"Données internes de la plateforme de réservation, portant sur les salons et instituts qui l'utilisent. Non vérifiées par un tiers.",
+    url:"https://www.planity.com/"},
+  opcoesth25:{short:"OPCO EP, étude esthétique, 2025",
+    full:"OPCO EP, « Esthétique : évolutions des attentes de la clientèle et impacts sur les métiers et les compétences », édition 2025",
+    detail:"Enquête en ligne auprès de 1 499 clients (panel représentatif) et de 240 entreprises de la branche, complétée par des entretiens et des groupes de clientes. Étude de la branche professionnelle de l'esthétique.",
+    url:"https://www.opcoep.fr/ressources/centre-ressources/branches/esthetique/etude-evolutions-des-attentes-clientele-impacts-metiers-competences-esthetique-2026-opcoep.pdf",
+    url2:"https://www.opcoep.fr/ressources/centre-ressources/branches/esthetique/Esthetique-infos-cles-etude-2025-opcoep.pdf"},
+  xerfi23:{short:"Xerfi Specific pour VALHOR et FranceAgriMer, données 2023",
+    full:"Xerfi Specific pour FranceAgriMer et VALHOR, « Chiffres clés des fleuristes », données 2023, publié en janvier 2025",
+    detail:"Enquête en ligne et par téléphone d'avril à juin 2024, 655 questionnaires de fleuristes.",
+    url:"https://bo.valhor.fr/wp-content/uploads/2025/02/infog-chiffres-cles-fleuristes-caracteristiques-eco-donnees-2023.pdf"},
+  kantar25:{short:"Kantar pour VALHOR et FranceAgriMer, 2025",
+    full:"Kantar pour VALHOR et FranceAgriMer, « Les achats d'arbres, plantes et fleurs des Français en 2025 », rapport de mai 2026",
+    detail:"Panel de 7 000 foyers représentatif des foyers français, suivi de janvier à décembre 2025.",
+    url:"https://www.franceagrimer.fr/sites/default/files/2026-06/2026-05-12_Panel%20V%C3%A9g%C3%A9taux%202025_Rapport_annuel.pdf"},
+  ifop18:{short:"Ifop pour La Croix, 2018",
+    full:"Ifop pour La Croix, « La pratique du tatouage en France, au Royaume-Uni et aux États-Unis », août 2018",
+    detail:"1 013 personnes représentatives de la population française de 18 ans et plus, questionnaire en ligne, du 9 au 20 août 2018.",
+    url:"https://www.ifop.com/wp-content/uploads/2018/09/115767-Rapport-LC.pdf"},
+  ifop16:{short:"Ifop pour le SNAT, 2016",
+    full:"Ifop pour le Syndicat National des Artistes Tatoueurs, « Les Français et le tatouage », novembre 2016",
+    detail:"1 002 personnes représentatives de la population française de 18 ans et plus, questionnaire en ligne, les 15 et 16 novembre 2016.",
+    url:"https://www.ifop.com/wp-content/uploads/2018/03/3614-1-study_file.pdf"},
+  bercy:{short:"Ministère de l'Économie, Bercy infos",
+    full:"Ministère de l'Économie, Bercy infos, « Tatouage : conseils de prudence »",
+    detail:"Page officielle d'information aux particuliers.",
+    url:"https://www.economie.gouv.fr/particuliers/tatouage-conseils-prudence"}
+};
+
+/* Chiffres communs à plusieurs métiers */
+const G = {
+  fn83:{v:"83",u:"%",t:"des TPE et PME ont au moins une solution pour être visibles en ligne",s:"francenum26",all:1},
+  avis93:{v:"93",u:"%",t:"des Français consultent des avis avant d'acheter, de réserver ou de choisir un prestataire",s:"ifop26",all:1},
+  avis83:{v:"83",u:"%",t:"ont déjà renoncé à un achat à cause de commentaires négatifs",s:"ifop26",all:1},
+  avis82:{v:"82",u:"%",t:"ont déjà choisi un établissement grâce à des avis très positifs",s:"ifop26",all:1},
+  avis86:{v:"86",u:"%",t:"consultent les avis pour vérifier la réputation d'un professionnel",s:"ifop26",all:1},
+  avis54:{v:"54",u:"%",t:"se disent prêts à payer plus cher un professionnel bien noté, avec de nombreux avis",s:"ifop26",all:1},
+  rdv65:{v:"65",u:"%",t:"des Français prennent rendez-vous en ligne pour des services",s:"franchise26",all:1},
+  cc64:{v:"64",u:"%",t:"des Français utilisent le click and collect",s:"franchise26",all:1},
+  pl50:{v:"50",u:"%",t:"des rendez-vous pris en ligne le sont en dehors des horaires d'ouverture",s:"planity"},
+  pl4:{v:"4×",u:"",t:"moins d'oublis de rendez-vous avec les rappels par SMS",s:"planity"}
+};
+
+const ICON = {
+  fleur:'<circle cx="12" cy="9" r="2.2"/><path d="M12 6.8c0-2.6 0-4 0-4s-3 1-3 3.6M12 6.8c0-2.6 3-3.6 3-1M9.9 9.6C7.5 10.6 6 11 6 11s.4-3.2 3-3.6M14.1 9.6c2.4 1 3.9 1.4 3.9 1.4s-.4-3.2-3-3.6M12 11.2V21M12 16c-2.5 0-4-1.5-4-3.5M12 18c2.5 0 4-1.5 4-3.5"/>',
+  beaute:'<path d="M12 3c2 3 5 5.5 5 9a5 5 0 0 1-10 0c0-3.5 3-6 5-9z"/><path d="M5 20h14M9 17.5V20M15 17.5V20"/>',
+  resto:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 3c-1.5 1-2.5 3-2.5 6 0 2 1 3 2.5 3zM16 12v9"/>',
+  tatou:'<path d="M14 4l6 6-9 9H5v-6z"/><path d="M12 6l6 6M5 19l-2 2"/>',
+  coif:'<circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8 8.5L20 18M8 15.5L20 6"/>',
+  oeil:'<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/>',
+  sourire:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2M9 9.5v.5M15 9.5v.5"/>',
+  agenda:'<rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/>',
+  etoile:'<path d="M12 3.5l2.6 5.3 5.9.900-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
+  calc:'<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h.5M12 12h.5M15.5 12h.5M8.5 16h.5M12 16h.5M15.5 16h.5"/>',
+  check:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12.5l3 3 5-6.5"/>',
+  retour:'<path d="M15 5l-7 7 7 7"/>',
+  suite:'<path d="M9 5l7 7-7 7"/>',
+  ext:'<path d="M14 5h5v5M19 5l-8 8M11 7H6a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-5"/>'
+};
+const svg = (name) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[name]}</svg>`;
+
+const THEMES = [
+  {id:"visibilite",label:"Visibilité",icon:"oeil"},
+  {id:"satisfaction",label:"Satisfaction client",icon:"sourire"},
+  {id:"interactions",label:"Interactions",icon:"agenda"},
+  {id:"reputation",label:"Réputation",icon:"etoile"},
+  {id:"bilan",label:"Votre bilan",icon:"check"}
+];
+
+/* ============ Contenu par métier ============ */
+const SECTORS = [
+ {id:"fleuriste",label:"Fleuriste",icon:"fleur",acc:"#358A55",soft:"#DDEEDD",
+  lede:"Quatre sujets, des chiffres publiés, et ce qu'un site change pour une boutique de fleurs.",
+  example:"https://taricascommunication.github.io/Arts-et-fleurs/",
+  interLabel:"Commande en ligne",
+  calc:{panier:28,pmax:150,visites:3,vmax:12,unit:"par achat",note:"28 € : panier moyen en boutique de fleuriste en 2023 (Xerfi Specific pour VALHOR et FranceAgriMer). Réglez-le sur le vôtre."},
+  quiz:["Vos bouquets et vos prix sont-ils visibles en ligne ?","Peut-on vous passer commande sans téléphoner ?"],
+  themes:{
+   visibilite:{title:"Deux fleuristes sur trois ont déjà leur site.",
+     hero:{v:"65",u:"%",t:"des fleuristes ont un site internet",s:"xerfi23"},
+     sup:[{v:"85",u:"%",t:"des fleuristes sont présents sur les réseaux sociaux",s:"xerfi23"}],
+     gain:["Une adresse à votre nom, que Google peut référencer et que vos clients peuvent partager","Horaires, adresse et téléphone justes, y compris les jours de fête","Vos compositions en photo, classées par occasion"]},
+   satisfaction:{title:"Vos clients veulent du pratique.",
+     hero:{v:"96",u:"%",t:"des fleuristes proposent la livraison à domicile",s:"xerfi23"},
+     sup:[{v:"75",u:"%",t:"des fleuristes proposent le click and collect",s:"xerfi23"}],
+     gain:["Vos zones et vos tarifs de livraison affichés clairement","Le retrait en boutique expliqué en une ligne","Une page par besoin, pour le deuil, le mariage ou l'entreprise"]},
+   interactions:{title:"En ligne, on dépense plus par bouquet.",
+     hero:{v:"×2",u:"",t:"un végétal acheté en ligne coûte en moyenne environ deux fois plus cher qu'en magasin (10,50 € en 2025)",s:"kantar25",bars:["en magasin","en ligne"]},
+     sup:[{v:"47",u:"%",t:"des fleuristes qui ont un site y vendent en ligne",s:"xerfi23"}],
+     gain:["Un formulaire de commande avec l'occasion, le budget, le message et la date","Un bouton d'appel visible sur téléphone","Des demandes reçues même boutique fermée"]},
+   reputation:{title:"Avant d'entrer, on lit les avis.",
+     hero:G.avis93,
+     sup:[G.avis83],
+     gain:["Vos meilleurs avis Google repris sur le site, avec le lien vers l'original","Un lien direct pour laisser un avis","Votre parcours, votre savoir-faire, vos fleurs de saison"]}
+  }},
+ {id:"beaute",label:"Spa et onglerie",icon:"beaute",acc:"#C94F7D",soft:"#F8E1EA",
+  lede:"Trois sujets, des chiffres publiés, et ce qu'un site change pour un institut, un spa ou une onglerie.",
+  example:"https://taricascommunication.github.io/Les_ongles_de_cerise/",
+  interLabel:"Satisfaction client",
+  calc:{panier:45,pmax:200,visites:6,vmax:24,unit:"par prestation",note:"Valeurs d'exemple. Réglez-les sur vos propres chiffres."},
+  quiz:["Vos prestations et vos tarifs sont-ils visibles en ligne ?","Peut-on prendre rendez-vous sans téléphoner ?"],
+  themes:{
+   visibilite:{title:"Vos concurrentes sont déjà visibles en ligne. Et vous ?",
+     punch:"Une cliente qui cherche un institut choisit parmi ceux qu'elle trouve. Votre site vous met dans la liste.",
+     hero:G.fn83,
+     sup:[G.rdv65],
+     gain:["Une adresse à votre nom, que Google peut référencer","Votre institut en photo, des cabines au poste ongles","Vos spécialités visibles dès la première page"]},
+   interactions:{title:"Le rendez-vous en ligne est devenu la norme du métier.",
+     hero:{v:"80",u:"%",t:"des instituts et spas interrogés ont mis en place la prise de rendez-vous en ligne",s:"opcoesth25"},
+     sup:[{v:"79",u:"%",t:"des instituts et spas constatent que leurs clients ont changé leur façon de prendre rendez-vous",s:"opcoesth25"},
+          {quote:"Elles réservent en ligne, à toute heure, sans attendre que vous décrochiez.",t:"55 % des instituts et spas voient davantage de rendez-vous pris sur les plateformes en ligne",s:"opcoesth25"},
+          G.pl50],
+     gain:["Un bouton « Prendre rendez-vous » relié à votre agenda en ligne ou à votre téléphone","La carte des soins, les durées et les tarifs, à jour","Vos horaires et vos conditions d'annulation affichés"]},
+   reputation:{title:"De bons avis remplissent un agenda.",
+     hero:G.avis82,
+     sup:[G.avis83,{quote:"Les clientes « se fient beaucoup aux avis sur internet ».",t:"Constat des groupes de clientes interrogés pour la branche esthétique",s:"opcoesth25"}],
+     gain:["Vos avis Google repris sur le site, avec le lien vers l'original","Une galerie de vos poses et de vos nail arts récents","Vos diplômes, vos marques et vos règles d'hygiène"]}
+  }},
+ {id:"restaurant",label:"Restaurant",icon:"resto",acc:"#D23B33",soft:"#FADDDA",
+  lede:"Quatre sujets, des chiffres publiés, et ce qu'un site change pour un restaurant.",
+  example:"https://novelliraffael.github.io/drop-burger/",
+  interLabel:"Réservation et commande",
+  calc:{panier:25,pmax:120,visites:4,vmax:24,unit:"par couvert",note:"Valeurs d'exemple. Réglez-les sur vos propres chiffres."},
+  quiz:["Votre carte et vos prix sont-ils visibles en ligne ?","Peut-on réserver une table sans téléphoner ?"],
+  themes:{
+   visibilite:{title:"Vos plats, votre salle, votre carte. On vous choisit avec les yeux.",
+     punch:"Des photos qui donnent faim, une salle qui donne envie d'entrer, une carte qui fait réserver.",
+     hero:{v:"43",u:"%",t:"des Français ont envie d'aller dans un restaurant précis après avoir vu une photo de ses plats sur les réseaux sociaux",s:"ipsosamex24"},
+     sup:[G.fn83],
+     gain:["Vos plats, votre salle et votre carte en photo, là où on vous cherche","Une adresse à votre nom, que Google peut référencer","Horaires, jours de fermeture et accès toujours justes"]},
+   satisfaction:{title:"La carte et le prix passent avant tout le reste.",
+     hero:{v:"55",u:"%",t:"des Français citent la carte et le type de cuisine comme critère de choix d'un restaurant, le premier de tous",s:"ipsosamex24"},
+     sup:[{v:"48",u:"%",t:"citent le prix, deuxième critère de choix",s:"ipsosamex24"}],
+     gain:["La carte complète et les prix, lisibles sur téléphone","Formules du midi et suggestions mises à jour en quelques minutes","Allergènes, plats végétariens, terrasse et accès indiqués d'avance"]},
+   interactions:{title:"Réserver sans téléphoner est entré dans les habitudes.",
+     hero:{v:"75",u:"%",t:"des clients de restaurants réservent avec un outil en ligne, parfois ou régulièrement",s:"lightspeed24"},
+     sup:[{v:"27",u:"%",t:"des Français privilégient un restaurant qui propose la réservation en ligne",s:"lightspeed25"}],
+     gain:["Un bouton « Réserver » relié à votre outil ou à votre téléphone","La vente à emporter présentée clairement, si vous la proposez","Les demandes de groupe et de privatisation par formulaire"]},
+   reputation:{title:"Les avis se lisent avant la carte.",
+     hero:{v:"62",u:"%",t:"des Français jugent nécessaire de consulter les avis avant de choisir un restaurant",s:"ipsosmichelin25"},
+     sup:[{quote:"Les avis en ligne passent désormais devant le bouche-à-oreille.",t:"53 % des Français se fient aux avis Google et aux sites du même type pour choisir un restaurant, contre 42 % au bouche-à-oreille",s:"ipsosmichelin25"},G.avis83],
+     gain:["Vos avis Google repris sur le site, avec le lien vers l'original","Un lien direct pour laisser un avis après le repas","Votre histoire, votre cuisine, vos producteurs"]}
+  }},
+ {id:"tatoueur",label:"Tatoueur",icon:"tatou",acc:"#6C5AD6",soft:"#E6E2FA",
+  lede:"Quatre sujets, des chiffres publiés, et ce qu'un site change pour un studio de tatouage.",
+  example:"https://novelliraffael.github.io/feel-ink/",
+  interLabel:"Demande de projet",
+  calc:{panier:150,pmax:600,visites:1,vmax:6,unit:"par séance",note:"Valeurs d'exemple. Réglez-les sur vos propres chiffres."},
+  quiz:["Vos réalisations récentes sont-elles réunies au même endroit, hors réseaux sociaux ?","Peut-on vous envoyer un projet complet sans passer par les messages privés ?"],
+  themes:{
+   visibilite:{title:"Ils sont de plus en plus nombreux à vouloir un tatouage. Faites en sorte qu'ils tombent sur vous.",
+     punch:"Un site met votre studio et votre style sous leurs yeux au moment précis où ils cherchent un tatoueur.",
+     hero:{v:"18",u:"%",t:"des Français sont ou ont été tatoués, contre 10 % en 2010",s:"ifop18"},
+     sup:[G.fn83],
+     gain:["Votre studio présent sur Google, là où Instagram ne suffit plus","Votre style compris en trois secondes, dès la première page","Votre adresse, vos horaires, votre accès. On sait tout de suite où vous trouver"]},
+   satisfaction:{title:"Votre travail est un art. Offrez-lui une galerie.",
+     hero:{say:"Sur Instagram, vos pièces défilent puis disparaissent. Sur votre site, elles restent exposées."},
+     sup:[{quote:"Une salle par style.",t:"Réalisme, fineline, old school, lettrage. Votre client va droit à ce qu'il cherche et se projette avec sa propre pièce."},
+          {quote:"Le tatoueur informe son client des risques et des précautions, par écrit.",t:"C'est ce que rappelle le ministère de l'Économie. Sur votre site, ces consignes sont déjà écrites et rassurent avant même le premier rendez-vous.",s:"bercy"}],
+     gain:["Une galerie à la hauteur de vos pièces, en plein écran et par style","Un premier tatouage sans appréhension, avec le déroulé d'une séance expliqué pas à pas","Vos consignes de soin en ligne, à relire à tout moment après la séance"]},
+   interactions:{title:"Prendre contact en ligne est devenu un réflexe.",
+     hero:G.rdv65,
+     sup:[{v:"9",u:"%",t:"des personnes jamais tatouées envisagent de le faire",s:"ifop16",say:"Ils cherchent leur premier tatoueur. Avec un site, c'est vous qu'ils trouvent."}],
+     gain:["Un formulaire de projet avec la zone, la taille, le style et une image de référence","Vos disponibilités et votre fonctionnement pour l'acompte","Toutes les demandes au même endroit, au lieu des messages privés"]},
+   reputation:{title:"On vérifie un tatoueur avant de lui confier sa peau.",
+     hero:G.avis86,
+     sup:[G.avis83,{quote:"Déclaration à l'ARS, pièce réservée, matériel à usage unique.",t:"Les points que le ministère de l'Économie conseille de vérifier avant de choisir son tatoueur",s:"bercy"}],
+     gain:["Votre déclaration à l'ARS et vos règles d'hygiène affichées","Vos avis Google repris sur le site, avec le lien vers l'original","Des photos de tatouages cicatrisés, en plus des tatouages frais"]}
+  }},
+ {id:"coiffeur",label:"Coiffeur",icon:"coif",acc:"#1E8C9C",soft:"#D9EEF1",
+  lede:"Quatre sujets, des chiffres publiés, et ce qu'un site change pour un salon de coiffure.",
+  example:"https://novelliraffael.github.io/eden-rouge/",
+  interLabel:"Prise de rendez-vous",
+  calc:{panier:30,pmax:150,visites:5,vmax:24,unit:"par visite",note:"Valeurs d'exemple. 38 % des Français vont chez le coiffeur 4 à 6 fois par an (Kyu pour l'OPCO EP, 2023)."},
+  quiz:["Vos prestations et vos tarifs sont-ils visibles en ligne ?","Peut-on prendre rendez-vous sans téléphoner ?"],
+  themes:{
+   visibilite:{title:"Quand on cherche un coiffeur, c'est vous qu'on doit trouver.",
+     punch:"Plus on vous trouve facilement, plus on pousse votre porte. Votre site rend votre salon visible sur internet, jour et nuit.",
+     hero:G.fn83,
+     sup:[G.rdv65],
+     gain:["Votre salon présent sur Google, sous votre nom, pas seulement sur une plateforme","Votre adresse, vos horaires et votre accès trouvés en quelques secondes","Vos spécialités mises en avant, de la coloration à la barbe"]},
+   satisfaction:{title:"Un client satisfait, c'est un client à qui vous simplifiez la vie.",
+     punch:"Voir vos tarifs, choisir son coiffeur, réserver en deux clics. Votre site offre ce confort avant même qu'il pousse la porte.",
+     hero:{v:"45",u:"%",t:"des clients jugent la prise de rendez-vous en ligne essentielle ou importante chez leur coiffeur",s:"opcocoif23"},
+     sup:[{v:"71",u:"%",t:"des coiffeurs estiment que les attentes de leurs clients ont changé sur la prise de rendez-vous",s:"opcocoif23"}],
+     gain:["Vos prestations et vos tarifs clairs, sans avoir à appeler pour demander","Le rendez-vous pris en deux clics, à l'heure qui arrange votre client","Votre équipe présentée, pour choisir son coiffeur en confiance"]},
+   interactions:{title:"Un rendez-vous en ligne sur deux se prend salon fermé.",
+     hero:G.pl50,
+     sup:[{v:"65",u:"%",t:"des coiffeurs déclarent une hausse des rendez-vous pris sur les applications",s:"opcocoif23"},G.pl4],
+     gain:["Un bouton « Prendre rendez-vous » relié à votre agenda en ligne ou à votre téléphone","Des demandes possibles le soir et le dimanche","Un site qui reste le vôtre, quelle que soit la plateforme de réservation"]},
+   reputation:{title:"Un salon bien noté peut valoir plus cher.",
+     hero:G.avis54,
+     sup:[G.avis93],
+     gain:["Vos avis Google repris sur le site, avec le lien vers l'original","Une galerie avant et après de vos réalisations","Vos produits et vos formations mis en avant"]}
+  }}
+];
+
+const QUIZ_COMMON = [
+  {q:"Quand on tape votre nom dans Google, trouve-t-on un site qui vous appartient ?",fix:"Un site à votre nom, que vous maîtrisez"},
+  {q:"Vos horaires, votre adresse et votre téléphone sont-ils à jour partout en ligne ?",fix:"Une page de référence, toujours juste"},
+  {q:null,fix:"Votre offre et vos prix consultables à tout moment"},
+  {q:null,fix:"Un bouton ou un formulaire pour vous joindre sans appeler"},
+  {q:"Avez-vous publié des photos de votre travail ces trois derniers mois ?",fix:"Une galerie simple à mettre à jour"},
+  {q:"Vos avis clients sont-ils mis en avant ailleurs que sur Google ?",fix:"Vos meilleurs avis repris sur votre site"}
+];
+
+const themesOf = (sec) => THEMES.filter(t => t.id === "bilan" || sec.themes[t.id]);
+const PRICE = 750;          // prix payé (offre de découverte)
+const LIST = "1 500";       // prix affiché, barré sur la fiche offre
+const CONTACT = {name:"Novelli Raffael",tel:"06 08 95 03 96",telHref:"+33608950396",mail:"novelliraffael@gmail.com"};
+
+/* ============ Outils ============ */
+const $ = (id) => document.getElementById(id);
+const nb = (s) => s.replace(/ ([%€?!:;»])/g," $1").replace(/« /g,"« ").replace(/(\d) (\d{3})/g,"$1 $2");
+const sectorById = (id) => SECTORS.find(s => s.id === id);
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const quizState = {}; // réponses du diagnostic, par métier
+const calcState = {}; // réglages du calculateur, par métier
+
+function setAccent(sec){
+  const r = document.documentElement.style;
+  r.setProperty("--acc", sec ? sec.acc : "#FFD21F");
+  r.setProperty("--acc-soft", sec ? sec.soft : "#FFF2B8");
+}
+
+/* ============ Menu en bulles ============ */
+function renderHub(sec, animate){
+  setAccent(sec);
+  const orbit = $("orbit");
+  const items = sec
+    ? themesOf(sec).map(t => ({href:`#${sec.id}-${t.id}`,label:t.id==="interactions"?sec.interLabel:t.label,icon:t.icon}))
+    : SECTORS.map(s => ({href:`#${s.id}`,label:s.label,icon:s.icon,acc:s.acc}));
+  const n = items.length, R = 37;
+  let links = `<svg class="links" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="${R}"/>`;
+  let nodes = "";
+  items.forEach((it,i) => {
+    const a = (-90 + i*360/n) * Math.PI/180;
+    const x = 50 + R*Math.cos(a), y = 50 + R*Math.sin(a);
+    links += `<line x1="50" y1="50" x2="${x.toFixed(2)}" y2="${y.toFixed(2)}"/>`;
+    nodes += `<a class="node${y<30?" up":""}" href="${it.href}" style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%;--i:${i+1};${it.acc?`--nacc:${it.acc}`:""}"><span class="disc">${svg(it.icon)}</span><span class="lab">${nb(it.label)}</span></a>`;
+  });
+  links += "</svg>";
+  const core = sec
+    ? `<div class="core"><div><b>${sec.label}</b><span>Choisissez un sujet</span></div></div>`
+    : `<div class="core"><div><b>Votre métier</b><span>Touchez une bulle</span></div></div>`;
+  orbit.innerHTML = links + core + nodes;
+  orbit.classList.remove("pop");
+  if(animate && !reduced){ void orbit.offsetWidth; orbit.classList.add("pop"); }
+
+  $("hubTitle").textContent = sec ? sec.label : "Ce que font vos clients avant de pousser votre porte.";
+  $("hubLede").textContent = nb(sec ? sec.lede : "Choisissez votre métier. Chaque chiffre vient d'une étude publiée, citée et consultable.");
+  let act = "";
+  if(sec){
+    act += `<a class="pill ghost" href="#accueil">${svg("retour")}Tous les métiers</a>`;
+    if(sec.example) act += `<a class="pill ghost" href="${sec.example}" target="_blank" rel="noopener">Voir un exemple de site${svg("ext")}</a>`;
+  }
+  act += `<a class="pill solid" href="#offre">L'offre à ${LIST} €</a>`;
+  if(!sec) act += `<a class="pill ghost" href="#sources">Toutes les sources</a>`;
+  $("hubActions").innerHTML = nb(act);
+}
+
+/* ============ Fiches ============ */
+function refCollector(){
+  const order = [];
+  return {
+    n(key){ let i = order.indexOf(key); if(i<0){ order.push(key); i = order.length-1; } return i+1; },
+    foot(){ return order.map((k,i) => `<div><sup>${i+1}</sup> ${nb(SRC[k].full)}. ${nb(SRC[k].detail)} <a href="${SRC[k].url}" target="_blank" rel="noopener">Ouvrir la source</a>${SRC[k].url2?` · <a href="${SRC[k].url2}" target="_blank" rel="noopener">document complémentaire</a>`:""}</div>`).join(""); }
+  };
+}
+const num = (st) => `${st.v}${st.u?`<small>${st.u}</small>`:""}`;
+function srcLine(st, refs){
+  if(!st.s) return "";
+  return `<div class="src"><span>${nb(SRC[st.s].short)} <sup>${refs.n(st.s)}</sup></span>${st.all?'<span class="tag">Tous commerces</span>':""}</div>`;
+}
+function meter(st){
+  if(st.bars) return `<div class="bars" aria-hidden="true"><div style="height:50%"><em>${st.bars[0]}</em></div><div class="f" style="height:100%"><em>${st.bars[1]}</em></div></div>`;
+  if(st.u !== "%") return "";
+  const v = parseInt(st.v,10); let d = "";
+  for(let i=0;i<100;i++){ d += `<span class="${i<v?"f":""}" style="--k:${i}"></span>`; }
+  return `<div class="dots" id="dots" role="img" aria-label="${v} sur 100">${d}</div>`;
+}
+
+function themeSheet(sec, tid){
+  const th = sec.themes[tid], refs = refCollector();
+  const list = themesOf(sec), idx = list.findIndex(t => t.id === tid);
+  const next = list[idx+1], prev = list[idx-1];
+  const sup = th.sup.map(s => s.quote
+    ? `<div class="sup"><blockquote>${nb(s.quote)}</blockquote><p>${nb(s.t)}</p>${srcLine(s,refs)}</div>`
+    : `<div class="sup"><div class="n">${num(s)}</div><p>${nb(s.t)}</p>${srcLine(s,refs)}${s.say?`<blockquote class="supsay">${nb(s.say)}</blockquote>`:""}</div>`).join("");
+  const heroSrc = srcLine(th.hero, refs);
+  return `<div class="wrap">
+    <h2 id="sheetTitle">${nb(th.title)}</h2>
+    ${th.punch?`<p class="punch">${nb(th.punch)}</p>`:""}
+    <div class="cols">
+      <div>
+        ${th.hero.say ? `<p class="say">${nb(th.hero.say)}</p>` : `<div class="hero"><div class="big" id="bigNum" data-v="${th.hero.u==="%"?th.hero.v:""}">${num(th.hero)}</div>${meter(th.hero)}</div>
+        <p class="cap">${nb(th.hero.t)}</p>${heroSrc}`}
+      </div>
+      <div class="side">${sup}</div>
+    </div>
+    <div class="gain"><h3>Avec votre site</h3><ul>${th.gain.map(g => `<li>${nb(g)}</li>`).join("")}</ul></div>
+    <div class="pager">
+      ${prev?`<a class="btn line" href="#${sec.id}-${prev.id}">${svg("retour")}${prev.id==="interactions"?sec.interLabel:prev.label}</a>`:`<a class="btn line" href="#${sec.id}">${svg("retour")}Menu ${sec.label.toLowerCase()}</a>`}
+      ${next?`<a class="btn" href="#${sec.id}-${next.id}">${next.id==="interactions"?sec.interLabel:next.label}${svg("suite")}</a>`:""}
+    </div>
+    <div class="foot">${refs.foot()}</div>
+  </div>`;
+}
+
+function calcBlock(sec){
+  const c = calcState[sec.id] || (calcState[sec.id] = {p:sec.calc.panier, v:sec.calc.visites});
+  return `<section class="part">
+    <h3 class="part-title">En combien de clients votre site est-il remboursé ?</h3>
+    <div class="calc">
+      <div>
+        <div class="field"><label for="rPanier">Votre panier moyen ${sec.calc.unit}<output id="oPanier" for="rPanier"></output></label>
+          <input type="range" id="rPanier" min="5" max="${sec.calc.pmax}" step="1" value="${c.p}"></div>
+        <div class="field"><label for="rVisites">Visites d'un client fidèle par an<output id="oVisites" for="rVisites"></output></label>
+          <input type="range" id="rVisites" min="1" max="${sec.calc.vmax}" step="1" value="${c.v}">
+          <small>${nb(sec.calc.note)}</small></div>
+      </div>
+      <div class="result" aria-live="polite">
+        <div class="big" id="cN"></div>
+        <p id="cText"></p>
+        <div class="people" id="cPeople" aria-hidden="true"></div>
+        <div class="note">${nb(`Calcul fait avec vos chiffres, en chiffre d'affaires et avant vos coûts, pour un site à ${PRICE} €.`)}</div>
+      </div>
+    </div>
+  </section>`;
+}
+function calcCompute(panier, visites){
+  const perClient = panier * visites;
+  return {perClient, n: Math.ceil(PRICE / perClient)};
+}
+function calcBind(sec){
+  const rp = $("rPanier"), rv = $("rVisites");
+  const up = () => {
+    const p = +rp.value, v = +rv.value; calcState[sec.id] = {p, v};
+    const {perClient, n} = calcCompute(p, v);
+    $("oPanier").textContent = `${p} €`; $("oVisites").textContent = v;
+    $("cN").textContent = n;
+    const rythme = n < 12 ? "soit moins d'un nouveau client par mois la première année" : n === 12 ? "soit un nouveau client par mois la première année" : `soit environ ${Math.ceil(n/12)} nouveaux clients par mois la première année`;
+    $("cText").textContent = nb(`${n === 1 ? "nouveau client fidèle suffit" : "nouveaux clients fidèles suffisent"} à couvrir le site. Un client fidèle représente ${perClient} € par an, ${rythme}.`);
+    $("cPeople").innerHTML = "<i></i>".repeat(Math.min(n, 60));
+  };
+  rp.addEventListener("input", up); rv.addEventListener("input", up); up();
+}
+
+function quizBlock(sec){
+  const qs = QUIZ_COMMON.map((q,i) => ({q: i===2 ? sec.quiz[0] : i===3 ? sec.quiz[1] : q.q, fix:q.fix}));
+  return `<section class="part">
+    <h3 class="part-title">Où en est votre présence en ligne ?</h3>
+    <div class="quiz">
+      <div id="qList">${qs.map((q,i) => `<div class="q"><p id="q${i}">${nb(q.q)}</p><div class="yn" role="group" aria-labelledby="q${i}"><button type="button" data-i="${i}" data-a="1" aria-pressed="false">Oui</button><button type="button" data-i="${i}" data-a="0" aria-pressed="false">Non</button></div></div>`).join("")}</div>
+      <div class="verdict" id="verdict" aria-live="polite"></div>
+    </div>
+  </section>`;
+}
+function bilanSheet(sec){
+  return `<div class="wrap">
+    <h2 id="sheetTitle">Votre bilan en deux minutes.</h2>
+    <p class="lede">${nb("Six questions sur votre présence en ligne, puis le calcul du nombre de clients qui rembourse votre site, avec vos propres chiffres.")}</p>
+    ${quizBlock(sec)}
+    ${calcBlock(sec)}
+    <div class="pager"><a class="btn line" href="#${sec.id}-reputation">${svg("retour")}Réputation</a><a class="btn" href="#offre">${nb(`L'offre à ${LIST} €`)}${svg("suite")}</a></div>
+  </div>`;
+}
+function quizBind(sec){
+  const st = quizState[sec.id] || (quizState[sec.id] = Array(6).fill(null));
+  const paint = () => {
+    document.querySelectorAll("#qList button").forEach(b => b.setAttribute("aria-pressed", String(st[+b.dataset.i] === +b.dataset.a)));
+    const done = st.filter(a => a !== null).length, yes = st.filter(a => a === 1).length;
+    const v = $("verdict");
+    if(done < 6){ v.innerHTML = `<div class="score">${done}<small>sur\u00a06</small></div><p>${nb("Répondez aux six questions. Votre résultat s'affiche ici.")}</p>`; return; }
+    const missing = st.map((a,i) => a === 0 ? QUIZ_COMMON[i].fix : null).filter(Boolean);
+    const msg = yes === 6 ? "Votre présence en ligne est déjà solide. Un site sert alors à tout réunir au même endroit, sous votre nom."
+      : yes >= 4 ? `De bonnes bases. Il reste ${missing.length === 1 ? "un point" : missing.length + " points"} que le site règle directement.`
+      : "Une partie de vos clients vous cherche sans tout trouver. Le site règle ces points en une fois.";
+    v.innerHTML = `<div class="score">${yes}<small>oui\u00a0sur\u00a06</small></div><p>${nb(msg)}</p>${missing.length?`<ul>${missing.map(m => `<li>${nb(m)}</li>`).join("")}</ul>`:""}`;
+  };
+  $("qList").addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; st[+b.dataset.i] = +b.dataset.a; paint(); });
+  paint();
+}
+
+function offerSheet(){
+  const ex = SECTORS.filter(s => s.example).map(s => `<a class="btn line" href="${s.example}" target="_blank" rel="noopener">Exemple ${s.label.toLowerCase()}${svg("ext")}</a>`).join("");
+  return `<div class="wrap">
+    <h2 id="sheetTitle">Votre site, prêt à l'emploi.</h2>
+    <div class="offer">
+      <div style="display:grid;gap:26px">
+        <div><div class="was"><s>${nb(LIST + " €")}</s><span class="disc">Offre de découverte</span></div><div class="price">${PRICE}<small> €</small></div><p class="cap">Un prix fixe, annoncé avant de commencer.</p></div>
+        <div><h3 class="h3">Ce que comprend le site</h3>
+          <ul class="list">
+            <li>Un site à vos couleurs, avec vos textes</li>
+            <li>Des photos qui mettent votre magasin en valeur</li>
+            <li>Une navigation guidée et ergonomique, pensée pour la clientèle de votre magasin</li>
+            <li>Lisible sur téléphone, tablette et ordinateur</li>
+            <li>Vos horaires, votre adresse, un plan et un bouton d'appel</li>
+            <li>Vos prestations ou votre carte, avec les tarifs</li>
+            <li>Un bouton pour réserver, commander ou vous écrire</li>
+            <li>Vos avis Google mis en avant</li>
+          </ul></div>
+      </div>
+      <div style="display:grid;gap:26px">
+        <div class="promise"><b>Zéro risque. Vous ne payez que si le site vous plaît.</b><p>Vous découvrez votre site terminé, puis vous décidez. S'il ne vous convainc pas, vous ne me devez rien.</p></div>
+        <div><h3 class="h3">Quatre étapes, et je m'occupe de tout</h3>
+          <ol class="steps">
+            <li><div><b>Vous me parlez de votre commerce</b><span>Un simple échange suffit. Vous n'avez rien à préparer.</span></div></li>
+            <li><div><b>Je crée votre site sur mesure</b><span>Vos couleurs, vos photos, vos vraies informations. Aucun modèle tout fait.</span></div></li>
+            <li><div><b>Vous le découvrez, je l'ajuste</b><span>Je reprends ce qui ne vous convient pas avant toute mise en ligne.</span></div></li>
+            <li><div><b>Votre site est en ligne</b><span>Votre commerce reste ouvert sur internet, jour et nuit.</span></div></li>
+          </ol></div>
+        <div><h3 class="h3">Parlons de votre site</h3>
+          <div class="contact"><b>${CONTACT.name}, Taricas Communication</b>
+            <a href="tel:${CONTACT.telHref}">${CONTACT.tel}</a>
+            <a href="mailto:${CONTACT.mail}">${CONTACT.mail}</a></div></div>
+      </div>
+    </div>
+    ${ex?`<div class="pager" style="justify-content:flex-start">${ex}</div>`:""}
+  </div>`;
+}
+
+function sourcesSheet(){
+  const keys = Object.keys(SRC);
+  return `<div class="wrap">
+    <h2 id="sheetTitle">D'où viennent les chiffres.</h2>
+    <p class="lede">${nb("Chaque chiffre de cet outil est repris d'une étude publiée et renvoie à son document d'origine. Les études commandées par une entreprise du secteur et les données de plateforme sont signalées comme telles. Sources consultées le 3 décembre 2026.")}</p>
+    <div class="srcgroup">${keys.map(k => `<div class="srcrow"><b>${nb(SRC[k].full)}</b><div><p>${nb(SRC[k].detail)}</p><a href="${SRC[k].url}" target="_blank" rel="noopener">Ouvrir la source</a>${SRC[k].url2?` · <a href="${SRC[k].url2}" target="_blank" rel="noopener">document complémentaire</a>`:""}</div></div>`).join("")}</div>
+  </div>`;
+}
+
+/* ============ Navigation par l'adresse (#fleuriste, #fleuriste-visibilite, #offre, #sources) ============ */
+let lastSector = null, lastHubKey = "start", sheetBack = "#accueil";
+function route(){
+  const h = (location.hash || "").replace("#","");
+  const [sid, tid] = h.split("-");
+  const sec = sectorById(sid);
+  const sheet = $("sheet");
+  const openSheet = (crumb, tabsHtml, html, back) => {
+    $("crumb").textContent = crumb; $("tabs").innerHTML = tabsHtml; $("sheetBody").innerHTML = html;
+    $("sheetBody").scrollTop = 0; sheetBack = back;
+    const wasOpen = sheet.classList.contains("open"); sheet.classList.add("open");
+    return wasOpen;
+  };
+  if(sec && tid && themesOf(sec).some(t => t.id === tid)){
+    if(lastHubKey !== sec.id){ renderHub(sec,false); lastHubKey = sec.id; }
+    lastSector = sec;
+    const tabs = themesOf(sec).map(t => `<a class="tab" href="#${sec.id}-${t.id}" ${t.id===tid?'aria-current="true"':""}>${t.id==="interactions"?sec.interLabel:t.label}</a>`).join("");
+    const html = tid === "bilan" ? bilanSheet(sec) : themeSheet(sec, tid);
+    openSheet(sec.label, tabs, html, `#${sec.id}`);
+    if(tid === "bilan"){ quizBind(sec); calcBind(sec); } else playHero();
+    const cur = document.querySelector('.tab[aria-current="true"]'); if(cur) cur.scrollIntoView({block:"nearest",inline:"center"});
+    return;
+  }
+  if(h === "offre" || h === "sources"){
+    setAccent(lastSector);
+    if(lastHubKey === "start"){ renderHub(null,false); lastHubKey = "home"; }
+    openSheet(h === "offre" ? "L'offre" : "Les sources", "", h === "offre" ? offerSheet() : sourcesSheet(), lastSector ? `#${lastSector.id}` : "#accueil");
+    return;
+  }
+  sheet.classList.remove("open");
+  const key = sec ? sec.id : "home";
+  if(lastHubKey !== key){ renderHub(sec || null, lastHubKey !== "start"); lastHubKey = key; }
+  else setAccent(sec || null);
+  lastSector = sec || null;
+}
+function playHero(){
+  const dots = $("dots"), big = $("bigNum");
+  if(dots){ if(reduced) dots.classList.add("on"); else requestAnimationFrame(() => requestAnimationFrame(() => dots.classList.add("on"))); }
+  const target = big && big.dataset.v ? parseInt(big.dataset.v,10) : null;
+  if(target === null || reduced) return;
+  const t0 = performance.now(), dur = 700, final = big.innerHTML;
+  const step = (now) => {
+    const k = Math.min(1,(now-t0)/dur), e = 1-Math.pow(1-k,3);
+    if(k < 1){ big.innerHTML = `${Math.round(target*e)}<small>%</small>`; requestAnimationFrame(step); } else big.innerHTML = final;
+  };
+  requestAnimationFrame(step);
+}
+$("close").addEventListener("click", () => { location.hash = sheetBack; });
+document.addEventListener("keydown", e => {
+  if(e.key === "Escape" && $("sheet").classList.contains("open")) location.hash = sheetBack;
+  if((e.key === "ArrowRight" || e.key === "ArrowLeft") && $("sheet").classList.contains("open") && !/INPUT/.test(document.activeElement.tagName)){
+    const tabs = [...document.querySelectorAll(".tab")], i = tabs.findIndex(t => t.getAttribute("aria-current") === "true");
+    const to = tabs[i + (e.key === "ArrowRight" ? 1 : -1)]; if(i >= 0 && to) location.hash = to.getAttribute("href");
+  }
+});
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
